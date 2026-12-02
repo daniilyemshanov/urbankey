@@ -200,3 +200,13 @@ test("secretsMatch использует безопасное сравнение 
     assert.equal(secretsMatch("", "abc-123"), false);
     assert.equal(secretsMatch(undefined, "abc-123"), false);
 });
+
+test("isChunkLoadError распознаёт ошибки устаревших Vite-чанков и не путает обычные ошибки", async () => {
+    const { isChunkLoadError } = await import("../src/utils/lazyWithRetry.js");
+    assert.equal(
+        isChunkLoadError(new TypeError("Failed to fetch dynamically imported module: https://urbankey.uz/assets/HomeSections-Ct-CY4t4.js")),
+        true
+    );
+    assert.equal(isChunkLoadError(new Error("Importing a module script failed")), true);
+    assert.equal(isChunkLoadError(new Error("Network error")), false);
+});

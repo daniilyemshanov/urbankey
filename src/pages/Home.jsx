@@ -1,10 +1,11 @@
-import { lazy, Suspense } from 'react'
+import { Suspense } from 'react'
 import Hero from '../components/Hero'
 import Seo from '../components/Seo'
 import { useTranslation } from 'react-i18next'
 import { buildOrganizationJsonLd, buildWebSiteJsonLd, buildFaqJsonLd } from '../utils/structuredData'
+import { lazyWithRetry } from '../utils/lazyWithRetry'
 
-const HomeSections = lazy(() => import('../components/HomeSections'))
+const HomeSections = lazyWithRetry(() => import('../components/HomeSections'))
 
 const Home = () => {
     const { t, i18n } = useTranslation();

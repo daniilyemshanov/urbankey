@@ -87,22 +87,22 @@ body {
 }
 
 :global(body.whiteMode) .nav {
-    background: rgba(248, 247, 244, .92);
-    border-bottom: 1px solid rgba(176, 132, 39, .18);
-    box-shadow: 0 8px 24px rgba(20, 20, 20, .05);
+    background: linear-gradient(180deg, rgba(255, 253, 248, .94) 0%, rgba(250, 245, 232, .92) 100%);
+    border-bottom: 1px solid rgba(214, 168, 58, .50);
+    box-shadow: 0 6px 28px rgba(214, 168, 58, .18), 0 1px 14px rgba(214, 168, 58, .22);
 }
 
 :global(body.whiteMode) .ctaBtn {
     background: var(--gold-gradient, linear-gradient(135deg, #c79b3b 0%, #9f741c 100%));
     color: #ffffff;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), 0 6px 18px rgba(159, 116, 28, .22);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), 0 0 22px rgba(214, 168, 58, .42), 0 6px 18px rgba(159, 116, 28, .22);
 }
 
 :global(body.whiteMode) .ctaBtn:hover {
     opacity: 1;
     background: var(--gold-gradient-hover, linear-gradient(135deg, #b5892e 0%, #8a6314 100%));
     transform: translateY(-1px);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 10px 24px rgba(159, 116, 28, .28);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 0 30px rgba(214, 168, 58, .60), 0 10px 24px rgba(159, 116, 28, .28);
 }
 
 :global(body.whiteMode) .link {
@@ -110,19 +110,33 @@ body {
 }
 
 :global(body.whiteMode) .link:hover {
-    color: #9e7312;
+    color: #8f6b18;
     background: rgba(214, 168, 58, .12);
+    box-shadow: 0 0 14px rgba(214, 168, 58, .25);
 }
 
 :global(body.whiteMode) .activeLink {
-    color: #9e7312;
+    color: #8f6b18;
     background: rgba(214, 168, 58, .14);
+    border: 1px solid rgba(214, 168, 58, .65);
+    box-shadow: 0 0 18px rgba(214, 168, 58, .32), inset 0 0 10px rgba(214, 168, 58, .14);
 }
 
 :global(body.whiteMode) .iconBtn {
     background: #ffffff;
-    border-color: rgba(20, 20, 20, .16);
+    border-color: rgba(176, 132, 39, .24);
     color: #141414;
+    box-shadow: 0 2px 10px rgba(214, 168, 58, .10);
+}
+
+:global(body.whiteMode) .iconBtn:hover {
+    border-color: rgba(214, 168, 58, .75);
+    color: #8f6b18;
+    box-shadow: 0 0 16px rgba(214, 168, 58, .32);
+}
+
+:global(body.whiteMode) .navAvatar span {
+    box-shadow: 0 0 24px rgba(214, 168, 58, .48);
 }
 
 :global(body.whiteMode) .ctaBtnOutline {

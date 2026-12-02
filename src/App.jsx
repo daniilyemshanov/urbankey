@@ -6,7 +6,9 @@ import Home from "./pages/Home";
 import Error from "./pages/Error";
 import Burger from "./components/Burger";
 import { ToastContainer } from "react-toastify";
-import { lazy, Suspense, useContext, useEffect } from "react";
+import { Suspense, useContext, useEffect } from "react";
+import { lazyWithRetry } from "./utils/lazyWithRetry";
+import RouteErrorBoundary from "./components/RouteErrorBoundary";
 import { MyContext } from "./Context";
 import ScrollToTop from "./components/ScrollToTop";
 import TelegramFloatButton from "./components/TelegramFloatButton";
@@ -16,36 +18,36 @@ import LanguageLayout from "./components/LanguageLayout";
 import LegacyRedirect from "./components/LegacyRedirect";
 import { trackPageView } from "./analytics";
 
-const AboutUs = lazy(() => import("./pages/AboutUs"));
-const Properties = lazy(() => import("./pages/Properties"));
-const DistrictListings = lazy(() => import("./pages/DistrictListings"));
-const Services = lazy(() => import("./pages/Services"));
-const ContactUs = lazy(() => import("./pages/ContactUs"));
-const LegalPage = lazy(() => import("./pages/LegalPage"));
-const PropertyPage = lazy(() => import("./pages/PropertyPage"));
-const CommercialPage = lazy(() => import("./pages/CommercialPage"));
-const Login = lazy(() => import("./pages/Login"));
-const Register = lazy(() => import("./pages/Register"));
-const Admin = lazy(() => import("./pages/Admin"));
-const CreateCard = lazy(() => import("./components/CreateCard"));
-const ChangeCard = lazy(() => import("./components/ChangeCard"));
-const AdminCards = lazy(() => import("./pages/AdminCards"));
-const CreateVilla = lazy(() => import("./components/CreateVilla"));
-const ChangeVilla = lazy(() => import("./components/ChangeVilla"));
-const ChangeCommercial = lazy(() => import("./components/ChangeCommercial"));
-const ListingsManager = lazy(() => import("./components/admin/ListingsManager"));
-const CreateCommercialPage = lazy(() => import("./components/CreateCommercialPage"));
-const EditCommercialPage = lazy(() => import("./components/EditCommercialPage"));
-const ChangeCommercialPage = lazy(() => import("./components/ChangeCommercialPage"));
-const Profile = lazy(() => import("./pages/Profile"));
-const ResetPassword = lazy(() => import("./pages/ResetPassword"));
-const ForgotPassword = lazy(() => import("./pages/ForgotPassword"));
-const UserProfile = lazy(() => import("./components/UserProfile"));
-const AdminUsers = lazy(() => import("./pages/AdminUsers"));
-const Favorites = lazy(() => import("./pages/Favorites"));
-const AddProperty = lazy(() => import("./pages/AddProperty"));
-const MyListings = lazy(() => import("./pages/MyListings"));
-const AdminLeads = lazy(() => import("./pages/AdminLeads"));
+const AboutUs = lazyWithRetry(() => import("./pages/AboutUs"));
+const Properties = lazyWithRetry(() => import("./pages/Properties"));
+const DistrictListings = lazyWithRetry(() => import("./pages/DistrictListings"));
+const Services = lazyWithRetry(() => import("./pages/Services"));
+const ContactUs = lazyWithRetry(() => import("./pages/ContactUs"));
+const LegalPage = lazyWithRetry(() => import("./pages/LegalPage"));
+const PropertyPage = lazyWithRetry(() => import("./pages/PropertyPage"));
+const CommercialPage = lazyWithRetry(() => import("./pages/CommercialPage"));
+const Login = lazyWithRetry(() => import("./pages/Login"));
+const Register = lazyWithRetry(() => import("./pages/Register"));
+const Admin = lazyWithRetry(() => import("./pages/Admin"));
+const CreateCard = lazyWithRetry(() => import("./components/CreateCard"));
+const ChangeCard = lazyWithRetry(() => import("./components/ChangeCard"));
+const AdminCards = lazyWithRetry(() => import("./pages/AdminCards"));
+const CreateVilla = lazyWithRetry(() => import("./components/CreateVilla"));
+const ChangeVilla = lazyWithRetry(() => import("./components/ChangeVilla"));
+const ChangeCommercial = lazyWithRetry(() => import("./components/ChangeCommercial"));
+const ListingsManager = lazyWithRetry(() => import("./components/admin/ListingsManager"));
+const CreateCommercialPage = lazyWithRetry(() => import("./components/CreateCommercialPage"));
+const EditCommercialPage = lazyWithRetry(() => import("./components/EditCommercialPage"));
+const ChangeCommercialPage = lazyWithRetry(() => import("./components/ChangeCommercialPage"));
+const Profile = lazyWithRetry(() => import("./pages/Profile"));
+const ResetPassword = lazyWithRetry(() => import("./pages/ResetPassword"));
+const ForgotPassword = lazyWithRetry(() => import("./pages/ForgotPassword"));
+const UserProfile = lazyWithRetry(() => import("./components/UserProfile"));
+const AdminUsers = lazyWithRetry(() => import("./pages/AdminUsers"));
+const Favorites = lazyWithRetry(() => import("./pages/Favorites"));
+const AddProperty = lazyWithRetry(() => import("./pages/AddProperty"));
+const MyListings = lazyWithRetry(() => import("./pages/MyListings"));
+const AdminLeads = lazyWithRetry(() => import("./pages/AdminLeads"));
 
 
 
@@ -96,6 +98,7 @@ const App = () => {
         theme="light"
       />
 
+      <RouteErrorBoundary>
       <Suspense fallback={null}>
       <Routes>
         <Route path="/:lang" element={<LanguageLayout />}>
@@ -225,6 +228,7 @@ const App = () => {
 
       </Routes>
       </Suspense>
+      </RouteErrorBoundary>
     </>
   );
 };

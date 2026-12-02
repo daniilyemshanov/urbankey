@@ -35,6 +35,7 @@ async function loadShell(req) {
 
     const response = await fetch(`${proto}://${host}/index.html`, {
         headers,
+        cache: "no-store",
         signal: AbortSignal.timeout(4000),
     });
     if (!response.ok) throw new Error(`index.html -> ${response.status}`);
