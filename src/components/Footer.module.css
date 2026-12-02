@@ -1500,3 +1500,11 @@ footer {
 .legalLinks a:hover {
     color: var(--violet);
 }
+
+:global(body.whiteMode) .legalLinks a {
+    color: #3f3f46;
+}
+
+:global(body.whiteMode) .legalLinks a:hover {
+    color: #8a610c;
+}

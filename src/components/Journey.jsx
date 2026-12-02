@@ -51,23 +51,13 @@ const Journey = () => {
                     className={s.logo}
                 />
 
-                <motion.h1
-                    initial={{ opacity: 0, y: 40 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.7 }}
-                    viewport={{ amount: 0.2 }}
-                >
+                <h1>
                     {t("journeyTitle")}
-                </motion.h1>
+                </h1>
 
-                <motion.p
-                    initial={{ opacity: 0, y: 40 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.7, delay: 0.2 }}
-                    viewport={{ amount: 0.2 }}
-                >
+                <p>
                     {t("journeyDescription")}
-                </motion.p>
+                </p>
 
                 <div className={s.info}>
 

@@ -112,6 +112,15 @@ body {
     color: #141414;
 }
 
+:global(body.whiteMode) .ctaBtnOutline {
+    color: #8a610c;
+    border-color: rgba(138, 97, 12, .55);
+}
+
+:global(body.whiteMode) .ctaBtnOutline:hover {
+    background: rgba(138, 97, 12, .1);
+}
+
 :global(body.whiteMode) .languageMenu {
     background: #ffffff;
     border-color: rgba(20, 20, 20, .15);
@@ -561,6 +570,11 @@ body {
         height: 45px;
     }
 
+    .logoCompact {
+        width: 120px;
+        height: 34px;
+    }
+
     .right {
         gap: 8px;
     }
@@ -603,6 +617,11 @@ body {
     .navAvatar {
         width: 34px;
         height: 34px;
+    }
+
+    .logoCompact {
+        width: 104px;
+        height: 30px;
     }
 
     .iconBtn {

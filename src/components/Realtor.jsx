@@ -43,13 +43,7 @@ const Realtor = () => {
     return (
         <section className={s.realtor} id='realtor'>
 
-            <motion.div
-                className={s.text}
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8 }}
-                viewport={{ once: true, amount: 0.2 }}
-            >
+            <div className={s.text}>
                 <img src="/Abstract Design.svg" alt="" className={s.logo} />
 
                 <h2>{t("realtor.title")}</h2>
@@ -57,7 +51,7 @@ const Realtor = () => {
                 <div className={s.titles}>
                     <p>{t("realtor.subtitle")}</p>
                 </div>
-            </motion.div>
+            </div>
 
             <div className={s.content}>
 

@@ -37,13 +37,14 @@
 
 @media (max-width: 640px) {
     .button {
-        right: 16px;
-        bottom: calc(16px + 54px + env(safe-area-inset-bottom));
-        width: 48px;
-        height: 48px;
+        right: 10px;
+        bottom: calc(12px + 54px + env(safe-area-inset-bottom));
+        min-width: 48px;
+        height: 40px;
+        padding: 0 7px;
     }
 
     .label {
-        font-size: 9px;
+        font-size: 8px;
     }
 }

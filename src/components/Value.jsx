@@ -39,13 +39,7 @@ const Value = () => {
     return (
         <section className={s.value} id='value'>
 
-            <motion.div
-                className={s.text}
-                initial={{ opacity: 0, x: -80 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.9 }}
-                viewport={{ amount: 0.2 }}
-            >
+            <div className={s.text}>
 
                 <img
                     src="/Abstract Design.svg"
@@ -53,25 +47,15 @@ const Value = () => {
                     className={s.logo}
                 />
 
-                <motion.h2
-                    initial={{ opacity: 0, y: 40 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.7 }}
-                    viewport={{ amount: 0.2 }}
-                >
+                <h2>
                     {t("value.title")}
-                </motion.h2>
+                </h2>
 
-                <motion.p
-                    initial={{ opacity: 0, y: 40 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.7, delay: 0.2 }}
-                    viewport={{ amount: 0.2 }}
-                >
+                <p>
                     {t("value.description")}
-                </motion.p>
+                </p>
 
-            </motion.div>
+            </div>
 
             <div className={s.cards}>
 

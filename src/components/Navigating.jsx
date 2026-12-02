@@ -53,13 +53,7 @@ const Navigating = () => {
     return (
         <section className={s.navigating} id="navigating">
 
-            <motion.div
-                className={s.text}
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8 }}
-                viewport={{ amount: 0.2 }}
-            >
+            <div className={s.text}>
 
                 <img
                     src="/Abstract Design.svg"
@@ -75,7 +69,7 @@ const Navigating = () => {
                     </p>
                 </div>
 
-            </motion.div>
+            </div>
 
             <div className={s.cards}>
 

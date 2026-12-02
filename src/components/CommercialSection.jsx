@@ -1,4 +1,4 @@
-import { useContext, useEffect } from "react";
+import { useContext, useEffect, useRef } from "react";
 import { MyContext } from "../Context";
 import { localizedPath } from "../utils/lang";
 import { useCurrency } from "../context/CurrencyContext";
@@ -7,7 +7,6 @@ import { useTranslation } from "react-i18next";
 
 import { Swiper, SwiperSlide } from "swiper/react";
 import {
-    Navigation,
     Autoplay,
     Mousewheel
 } from "swiper/modules";
@@ -16,12 +15,11 @@ import {
     Ruler,
     ArrowUp,
     Star,
-    Tag
+    Tag,
+    ChevronLeft,
+    ChevronRight
 } from "lucide-react";
 import FloorIcon from "./FloorIcon";
-
-
-import { motion } from "framer-motion";
 
 
 import "swiper/css";
@@ -47,6 +45,7 @@ const CommercialSection = () => {
 
     const { i18n, t } = useTranslation();
     const { currency, rate } = useCurrency();
+    const swiperRef = useRef(null);
 
 
 
@@ -80,16 +79,27 @@ const CommercialSection = () => {
 
 
 
-                <Swiper
+                <div className={s.sliderWrap}>
+                    <button
+                        type="button"
+                        className={`${s.navArrow} ${s.navPrev}`}
+                        aria-label="Previous"
+                        onClick={() => swiperRef.current?.slidePrev()}
+                    >
+                        <ChevronLeft size={20} />
+                    </button>
+                    <Swiper
 
                     modules={[
-                        Navigation,
                         Autoplay,
                         Mousewheel
                     ]}
 
 
-                    navigation
+                    navigation={false}
+                    onSwiper={(instance) => {
+                        swiperRef.current = instance;
+                    }}
 
 
                     loop={
@@ -223,14 +233,6 @@ const CommercialSection = () => {
                                         isAdmin={isAdmin}
                                         onDelete={() => deleteCommercial(item.id)}
                                         editLink={`/admin/changeCommercial/${item.id}`}
-                                        animation={{
-                                            Component: motion.article,
-                                            props: {
-                                                initial: { opacity: 0, y: 60 },
-                                                whileInView: { opacity: 1, y: 0 },
-                                                transition: { duration: .5 }
-                                            }
-                                        }}
                                     />
 
                                 </SwiperSlide>
@@ -241,7 +243,16 @@ const CommercialSection = () => {
 
 
 
-                </Swiper>
+                    </Swiper>
+                    <button
+                        type="button"
+                        className={`${s.navArrow} ${s.navNext}`}
+                        aria-label="Next"
+                        onClick={() => swiperRef.current?.slideNext()}
+                    >
+                        <ChevronRight size={20} />
+                    </button>
+                </div>
 
 
 
