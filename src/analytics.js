@@ -1,4 +1,12 @@
 ﻿export const GA_ID = 'G-GWK8BLPSFB';
+export const YM_ID = 114836612;
+
+const METRIKA_GOALS = new Set([
+  'generate_lead',
+  'click_to_call',
+  'click_telegram',
+  'lead_form_success',
+]);
 
 const PII_KEYS = new Set([
   'name', 'first_name', 'firstname', 'last_name', 'lastname', 'fullname',
@@ -57,14 +65,49 @@ if (typeof window !== 'undefined' && !window.gtag) {
     else setTimeout(loadGtag, 2000);
   };
 
-  if (document.readyState === 'complete') schedule();
-  else window.addEventListener('load', schedule, { once: true });
+  if (typeof document !== 'undefined') {
+    if (document.readyState === 'complete') schedule();
+    else window.addEventListener('load', schedule, { once: true });
+  }
+}
+
+if (typeof window !== 'undefined' && typeof document !== 'undefined' && !window.ym) {
+  window.ym = function () {
+    (window.ym.a = window.ym.a || []).push(arguments);
+  };
+  window.ym.l = Number(new Date());
+
+  window.ym(YM_ID, 'init', {
+    clickmap: true,
+    trackLinks: true,
+    accurateTrackBounce: true,
+    webvisor: true,
+  });
+
+  const loadYm = () => {
+    if (document.querySelector('script[src*="mc.yandex.ru/metrika/tag.js"]')) return;
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `https://mc.yandex.ru/metrika/tag.js?id=${YM_ID}`;
+    document.head.appendChild(script);
+  };
+
+  const scheduleYm = () => {
+    if ('requestIdleCallback' in window) window.requestIdleCallback(loadYm, { timeout: 4000 });
+    else setTimeout(loadYm, 2000);
+  };
+
+  if (document.readyState === 'complete') scheduleYm();
+  else window.addEventListener('load', scheduleYm, { once: true });
 }
 
 let lastTrackedPath = null;
 
 export const trackPageView = (path, title) => {
-  if (typeof window === 'undefined' || typeof window.gtag !== 'function') return;
+  if (typeof window === 'undefined') return;
+  const hasGtag = typeof window.gtag === 'function';
+  const hasYm = typeof window.ym === 'function';
+  if (!hasGtag && !hasYm) return;
   const requestedPath = typeof path === 'string' ? path : path?.path;
   const currentPath = requestedPath || window.location.pathname;
   // Never forward query strings or fragments: form values and other PII can
@@ -73,20 +116,32 @@ export const trackPageView = (path, title) => {
   const pagePath = new URL(currentPath, origin).pathname;
   const pageLocation = `${origin}${pagePath}`;
   const currentTitle = typeof title === 'string' ? title : path?.title;
+  const resolvedTitle = currentTitle || (typeof document !== 'undefined' ? document.title : '');
   if (lastTrackedPath === pagePath) return;
   lastTrackedPath = pagePath;
 
-  window.gtag('event', 'page_view', {
-    page_path: pagePath,
-    page_title: currentTitle || (typeof document !== 'undefined' ? document.title : ''),
-    page_location: pageLocation,
-  });
+  if (hasGtag) {
+    window.gtag('event', 'page_view', {
+      page_path: pagePath,
+      page_title: resolvedTitle,
+      page_location: pageLocation,
+    });
+  }
+
+  if (hasYm) {
+    window.ym(YM_ID, 'hit', pageLocation, { title: resolvedTitle });
+  }
 };
 
 export const trackEvent = (eventName, params = {}) => {
-  if (typeof window === 'undefined' || typeof window.gtag !== 'function') return;
+  if (typeof window === 'undefined') return;
   const sanitized = sanitizeParams(params);
-  window.gtag('event', eventName, sanitized);
+  if (typeof window.gtag === 'function') {
+    window.gtag('event', eventName, sanitized);
+  }
+  if (typeof window.ym === 'function' && METRIKA_GOALS.has(eventName)) {
+    window.ym(YM_ID, 'reachGoal', eventName);
+  }
 };
 
 export const trackViewItem = ({ id, name, category, price }) => {
