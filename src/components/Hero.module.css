@@ -59,10 +59,6 @@
     color: var(--violet);
 }
 
-:global(body.whiteMode) .titlAccent {
-    color: #d6a83a;
-}
-
 .subtitle {
     font-weight: 400;
     font-size: 16px;
@@ -275,4 +271,85 @@
         margin-top: 95px;
         margin-bottom: 40px;
     }
+}
+
+:global(body.whiteMode) .hero {
+    background: linear-gradient(135deg, #ffffff 0%, #f7f4ec 100%);
+    border: 1px solid rgba(176, 132, 39, .24);
+    box-shadow: inset 0 2px 0 rgba(176, 132, 39, .32), 0 22px 54px rgba(20, 20, 20, .06);
+}
+
+:global(body.whiteMode) .bgVideo {
+    opacity: .14;
+    filter: saturate(.45) contrast(1.04);
+}
+
+:global(body.whiteMode) .overlay {
+    background: linear-gradient(
+        100deg,
+        rgba(255, 255, 255, .96) 0%,
+        rgba(250, 248, 242, .90) 58%,
+        rgba(247, 243, 232, .80) 100%
+    );
+}
+
+:global(body.whiteMode) .titl {
+    color: #141414;
+}
+
+:global(body.whiteMode) .titlAccent {
+    color: #9f741c;
+}
+
+:global(body.whiteMode) .subtitle {
+    color: #5b5851;
+}
+
+:global(body.whiteMode) .link1 {
+    background: #ffffff;
+    border: 1px solid rgba(20, 20, 20, .14);
+    color: #141414;
+    box-shadow: 0 4px 12px rgba(20, 20, 20, .04);
+}
+
+:global(body.whiteMode) .link1:hover {
+    border-color: #b08427;
+    color: #8f6b18;
+    background: rgba(176, 132, 39, .06);
+}
+
+:global(body.whiteMode) .link2 {
+    background: var(--gold-gradient, linear-gradient(135deg, #c79b3b 0%, #9f741c 100%));
+    color: #ffffff;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 8px 22px rgba(159, 116, 28, .24);
+}
+
+:global(body.whiteMode) .link2:hover {
+    background: var(--gold-gradient-hover, linear-gradient(135deg, #b5892e 0%, #8a6314 100%));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .32), 0 12px 28px rgba(159, 116, 28, .30);
+}
+
+:global(body.whiteMode) .card {
+    background: #ffffff;
+    border: 1px solid rgba(20, 20, 20, .08);
+    box-shadow: inset 0 2px 0 rgba(176, 132, 39, .40), 0 8px 22px rgba(20, 20, 20, .04);
+}
+
+:global(body.whiteMode) .card:hover {
+    border-color: rgba(176, 132, 39, .45);
+    box-shadow: inset 0 2px 0 rgba(176, 132, 39, .65), 0 12px 28px rgba(20, 20, 20, .08);
+}
+
+:global(body.whiteMode) .card h1,
+:global(body.whiteMode) .card .statValue {
+    color: #141414;
+}
+
+:global(body.whiteMode) .card p {
+    color: #5b5851;
+}
+
+:global(body.whiteMode) .imgg {
+    border: 1px solid rgba(176, 132, 39, .26);
+    box-shadow: 0 22px 50px rgba(20, 20, 20, .12);
 }

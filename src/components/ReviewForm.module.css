@@ -197,3 +197,12 @@
     background: #936d1a;
     box-shadow: 0 12px 28px rgba(168, 127, 36, .28);
 }
+
+:global(body.whiteMode) .form {
+    background: #ffffff;
+    box-shadow: inset 0 2px 0 rgba(176, 132, 39, .30), 0 10px 30px rgba(20, 20, 20, .05);
+}
+
+:global(body.whiteMode) .form:hover {
+    box-shadow: inset 0 2px 0 rgba(176, 132, 39, .55), 0 14px 36px rgba(20, 20, 20, .08);
+}

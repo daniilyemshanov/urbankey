@@ -7,6 +7,10 @@ import { MyProvider } from './Context.jsx'
 import { CurrencyProvider } from './context/CurrencyContext.jsx'
 import './i18n'
 
+if (typeof document !== 'undefined' && localStorage.getItem('theme') === 'light') {
+  document.body.classList.add('whiteMode')
+}
+
 createRoot(document.getElementById('root')).render(
   <MyProvider>
     <CurrencyProvider>

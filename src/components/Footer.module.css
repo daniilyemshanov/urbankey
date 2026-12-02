@@ -1509,10 +1509,85 @@ footer {
     color: #8a610c;
 }
 
+:global(body.whiteMode) .logo form {
+    background: #ffffff;
+    border: 1px solid rgba(20, 20, 20, .09);
+    box-shadow: 0 8px 22px rgba(20, 20, 20, .05);
+}
+
 :global(body.whiteMode) .logo form button {
+    background: var(--gold-gradient, linear-gradient(135deg, #c79b3b 0%, #9f741c 100%));
     color: #ffffff;
 }
 
 :global(body.whiteMode) .logo form button:hover {
-    background: #936d1a;
+    background: var(--gold-gradient-hover, linear-gradient(135deg, #b5892e 0%, #8a6314 100%));
+}
+
+:global(body.whiteMode) footer {
+    background:
+        radial-gradient(circle at 50% -10%, rgba(176, 132, 39, .08) 0%, transparent 48%),
+        linear-gradient(180deg, #ffffff 0%, #f8f7f4 100%);
+    border-top: 1px solid rgba(176, 132, 39, .20);
+}
+
+:global(body.whiteMode) footer::after {
+    background-image:
+        linear-gradient(rgba(20, 20, 20, .025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(20, 20, 20, .025) 1px, transparent 1px);
+}
+
+:global(body.whiteMode) .home,
+:global(body.whiteMode) .aboutUs,
+:global(body.whiteMode) .properties,
+:global(body.whiteMode) .services,
+:global(body.whiteMode) .contactUs {
+    background: #ffffff;
+    border: 1px solid rgba(20, 20, 20, .08);
+    box-shadow: inset 0 2px 0 rgba(176, 132, 39, .30), 0 8px 24px rgba(20, 20, 20, .05);
+}
+
+:global(body.whiteMode) .contactUs {
+    background: linear-gradient(180deg, rgba(176, 132, 39, .06), #ffffff);
+}
+
+:global(body.whiteMode) .home:hover,
+:global(body.whiteMode) .aboutUs:hover,
+:global(body.whiteMode) .properties:hover,
+:global(body.whiteMode) .services:hover,
+:global(body.whiteMode) .contactUs:hover {
+    background: #ffffff;
+    border-color: rgba(176, 132, 39, .42);
+    box-shadow: inset 0 2px 0 rgba(176, 132, 39, .55), 0 14px 32px rgba(20, 20, 20, .08);
+}
+
+:global(body.whiteMode) .imp {
+    color: #141414;
+}
+
+:global(body.whiteMode) .home a,
+:global(body.whiteMode) .home button:not(.imp),
+:global(body.whiteMode) .aboutUs a,
+:global(body.whiteMode) .aboutUs button:not(.imp),
+:global(body.whiteMode) .properties a,
+:global(body.whiteMode) .properties button:not(.imp),
+:global(body.whiteMode) .services a,
+:global(body.whiteMode) .services button:not(.imp),
+:global(body.whiteMode) .contactUs a,
+:global(body.whiteMode) .contactUs button:not(.imp) {
+    color: #4b4942;
+}
+
+:global(body.whiteMode) .home a:hover,
+:global(body.whiteMode) .home button:not(.imp):hover,
+:global(body.whiteMode) .aboutUs a:hover,
+:global(body.whiteMode) .aboutUs button:not(.imp):hover,
+:global(body.whiteMode) .properties a:hover,
+:global(body.whiteMode) .properties button:not(.imp):hover,
+:global(body.whiteMode) .services a:hover,
+:global(body.whiteMode) .services button:not(.imp):hover,
+:global(body.whiteMode) .contactUs a:hover,
+:global(body.whiteMode) .contactUs button:not(.imp):hover {
+    color: #8f6b18;
+    background: rgba(176, 132, 39, .08);
 }

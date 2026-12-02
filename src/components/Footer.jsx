@@ -104,7 +104,7 @@ const Footer = () => {
 
                 initial={{
                     opacity: 0,
-                    y: 80
+                    y: 28
                 }}
 
                 whileInView={{
@@ -113,12 +113,12 @@ const Footer = () => {
                 }}
 
                 transition={{
-                    duration: 0.9
+                    duration: 0.6
                 }}
 
                 viewport={{
-                    once: false,
-                    amount: 0.15
+                    once: true,
+                    amount: 0.05
                 }}
             >
 
@@ -127,7 +127,7 @@ const Footer = () => {
 
                     initial={{
                         opacity: 0,
-                        x: -60
+                        x: -32
                     }}
 
                     whileInView={{
@@ -136,11 +136,12 @@ const Footer = () => {
                     }}
 
                     transition={{
-                        duration: 0.8
+                        duration: 0.6
                     }}
 
                     viewport={{
-                        once: false
+                        once: true,
+                        amount: 0.05
                     }}
                 >
 

@@ -14,17 +14,20 @@
 
 
   .whiteMode {
-    --dark-gray: #f0eee7;
-    --black: #f6f5f1;
+    --dark-gray: #f2efe8;
+    --black: #f8f7f4;
     --white: #141414;
 
-    --gray: #5f5d57;
+    --gray: #5b5851;
 
-    --violet: #a87f24;
+    --violet: #b08427;
 
-    --border: rgba(20, 20, 20, .10);
+    --border: rgba(20, 20, 20, .09);
 
     --card: #ffffff;
+
+    --gold-gradient: linear-gradient(135deg, #c79b3b 0%, #9f741c 100%);
+    --gold-gradient-hover: linear-gradient(135deg, #b5892e 0%, #8a6314 100%);
   }
 
 

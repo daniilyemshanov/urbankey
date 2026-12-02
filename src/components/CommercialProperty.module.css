@@ -180,7 +180,7 @@
 
 :global(body.whiteMode) .texts,
 :global(body.whiteMode) .text {
-    box-shadow: 0 8px 24px rgba(20, 20, 20, .05);
+    box-shadow: inset 0 2px 0 rgba(176, 132, 39, .28), 0 8px 24px rgba(20, 20, 20, .05);
 }
 
 :global(body.whiteMode) .texts h1,
@@ -198,7 +198,14 @@
     color: var(--white);
 }
 
+:global(body.whiteMode) .telegramCta {
+    background: rgba(176, 132, 39, .10);
+    border-color: rgba(176, 132, 39, .38);
+    color: #141414;
+}
+
 :global(body.whiteMode) .telegramCta:hover {
+    background: var(--gold-gradient, linear-gradient(135deg, #c79b3b 0%, #9f741c 100%));
     color: #ffffff;
 }
 
