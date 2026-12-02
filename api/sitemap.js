@@ -46,9 +46,26 @@ function buildUrlBlocks(basePath, priority, changefreq, langs = LANGS, lastmod =
     });
 }
 
+async function fetchAllRowsWithLastmod(supabase, table, baseColumns) {
+    try {
+        return await fetchAllRows(supabase, table, `${baseColumns}, seo_lastmod`, "id");
+    } catch (err) {
+        if (/column .* does not exist|42703/i.test(String(err?.message || err))) {
+            return fetchAllRows(supabase, table, baseColumns, "id");
+        }
+        throw err;
+    }
+}
+
+function formatLastmod(raw) {
+    if (!raw) return null;
+    const match = String(raw).match(/^\d{4}-\d{2}-\d{2}/);
+    return match ? match[0] : null;
+}
+
 async function publishedProperties(supabase) {
     const [cards, villas] = await Promise.all([
-        fetchAllRows(supabase, "cardss_public", "id, title_ru, title_en, title_uz", "id"),
+        fetchAllRowsWithLastmod(supabase, "cardss_public", "id, title_ru, title_en, title_uz"),
         fetchAllRows(supabase, "villas", "id, card_id", "id"),
     ]);
 
@@ -68,11 +85,10 @@ async function publishedProperties(supabase) {
 async function publishedCommercials(supabase) {
     // Commercials can be rendered with or without commercial_pages row.
     // Any active, non-sold commercial listing in commercials_public is public & indexable.
-    const commercials = await fetchAllRows(
+    const commercials = await fetchAllRowsWithLastmod(
         supabase,
         "commercials_public",
-        "id, title_ru, title_en, title_uz, delivery_date",
-        "id"
+        "id, title_ru, title_en, title_uz, delivery_date"
     );
 
     const seen = new Set();
@@ -128,13 +144,14 @@ export default async function handler(req, res) {
     // 3. Properties (only emit URLs for languages that actually have content for this listing)
     for (const item of properties) {
         const langs = getAvailableLangs({ title: { ru: item.title_ru, en: item.title_en, uz: item.title_uz } });
-        blocks.push(...buildUrlBlocks(`/property/${item.id}`, "0.8", "weekly", langs));
+        const lastmod = formatLastmod(item.seo_lastmod);
+        blocks.push(...buildUrlBlocks(`/property/${item.id}`, "0.8", "weekly", langs, lastmod));
     }
 
     // 4. Commercials (only emit URLs for languages that actually have content for this listing)
     for (const item of commercials) {
         const langs = getAvailableLangs({ title: { ru: item.title_ru, en: item.title_en, uz: item.title_uz } });
-        const lastmod = item.delivery_date ? String(item.delivery_date).slice(0, 10) : null;
+        const lastmod = formatLastmod(item.seo_lastmod) || formatLastmod(item.delivery_date);
         blocks.push(...buildUrlBlocks(`/commercial/${item.id}`, "0.8", "weekly", langs, lastmod));
     }
 

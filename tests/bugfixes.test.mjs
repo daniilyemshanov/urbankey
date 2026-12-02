@@ -6,6 +6,7 @@ import { buildOrganizationJsonLd, buildFaqJsonLd } from "../src/utils/structured
 import { YM_ID, trackGenerateLead } from "../src/analytics.js";
 import { LEGAL_TEXTS } from "../src/legal/legalTexts.js";
 import { classifyLead, CRM_DIRECTIONS } from "../api/_leadRouting.js";
+import sitemapHandler from "../api/sitemap.js";
 
 test("cleanListingDescription убирает шаблонные хвосты Telegram/ИИ и лишние точки", () => {
     assert.equal(
@@ -99,4 +100,47 @@ test("Connect_one с property_category=apartment маршрутизируетс�
     });
     assert.equal(sellApt.propertyType, "apartment");
     assert.equal(sellApt.direction.key, CRM_DIRECTIONS.APARTMENT_OWNERS.key);
+});
+
+test("sitemap выводит lastmod по seo_lastmod для квартир и откатывается при отсутствии колонки", async () => {
+    const prevUrl = process.env.VITE_SUPABASE_URL;
+    const prevKey = process.env.VITE_SUPABASE_KEY;
+    const prevFetch = globalThis.fetch;
+
+    process.env.VITE_SUPABASE_URL = "https://fake.supabase.co";
+    process.env.VITE_SUPABASE_KEY = "anon-key";
+
+    globalThis.fetch = async (url) => {
+        const u = String(url);
+        if (u.includes("/cardss_public") && u.includes("seo_lastmod")) {
+            return new Response(JSON.stringify([{ id: 186, title_ru: "Кв", title_en: "", title_uz: "", seo_lastmod: "2026-12-02T10:15:00Z" }]), { status: 200 });
+        }
+        if (u.includes("/villas")) {
+            return new Response(JSON.stringify([{ id: 1, card_id: 186 }]), { status: 200 });
+        }
+        if (u.includes("/commercials_public") && u.includes("seo_lastmod")) {
+            return new Response(JSON.stringify({ message: "column commercials_public.seo_lastmod does not exist" }), { status: 400 });
+        }
+        if (u.includes("/commercials_public")) {
+            return new Response(JSON.stringify([{ id: 145, title_ru: "Офис", title_en: "", title_uz: "", delivery_date: "2026-12-01" }]), { status: 200 });
+        }
+        return new Response("[]", { status: 200 });
+    };
+
+    try {
+        const out = { headers: {}, statusCode: 200, body: "" };
+        await sitemapHandler(
+            { headers: {} },
+            { setHeader: (k, v) => { out.headers[k] = v; }, status: (c) => { out.statusCode = c; return { send: (b) => { out.body = b; } }; } }
+        );
+        assert.equal(out.statusCode, 200);
+        assert.match(out.body, /<loc>https:\/\/urbankey\.uz\/ru\/property\/186<\/loc>\s*<lastmod>2026-12-02<\/lastmod>/);
+        assert.match(out.body, /<loc>https:\/\/urbankey\.uz\/ru\/commercial\/145<\/loc>\s*<lastmod>2026-12-01<\/lastmod>/);
+    } finally {
+        globalThis.fetch = prevFetch;
+        if (prevUrl === undefined) delete process.env.VITE_SUPABASE_URL;
+        else process.env.VITE_SUPABASE_URL = prevUrl;
+        if (prevKey === undefined) delete process.env.VITE_SUPABASE_KEY;
+        else process.env.VITE_SUPABASE_KEY = prevKey;
+    }
 });

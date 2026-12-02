@@ -5,12 +5,19 @@
         },
         "api/update-exchange-rate.js": {
             "maxDuration": 30
+        },
+        "api/cleanup-storage.js": {
+            "maxDuration": 60
         }
     },
     "crons": [
         {
             "path": "/api/update-exchange-rate",
             "schedule": "0 1 * * *"
+        },
+        {
+            "path": "/api/cleanup-storage",
+            "schedule": "0 3 * * *"
         }
     ],
     "trailingSlash": false,
