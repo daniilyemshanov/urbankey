@@ -178,6 +178,30 @@
     transform: translateY(-1px);
 }
 
+:global(body.whiteMode) .texts,
+:global(body.whiteMode) .text {
+    box-shadow: 0 8px 24px rgba(20, 20, 20, .05);
+}
+
+:global(body.whiteMode) .texts h1,
+:global(body.whiteMode) .texts h2,
+:global(body.whiteMode) .text h1,
+:global(body.whiteMode) .text h2,
+:global(body.whiteMode) .card h3 {
+    color: var(--white);
+}
+
+:global(body.whiteMode) .rooms h2,
+:global(body.whiteMode) .rooms .badgeChip {
+    background: var(--dark-gray);
+    border-color: rgba(20, 20, 20, .10);
+    color: var(--white);
+}
+
+:global(body.whiteMode) .telegramCta:hover {
+    color: #ffffff;
+}
+
 @media (max-width: 900px) {
     .all {
         grid-template-columns: 1fr;

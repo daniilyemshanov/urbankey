@@ -90,3 +90,20 @@
         justify-content: center;
     }
 }
+
+:global(body.whiteMode) .bar {
+    box-shadow: 0 6px 20px rgba(20, 20, 20, .06);
+}
+
+:global(body.whiteMode) .bar:focus-within {
+    box-shadow: 0 8px 24px rgba(20, 20, 20, .10), 0 0 0 2px rgba(168, 127, 36, .16);
+}
+
+:global(body.whiteMode) .submit {
+    color: #ffffff;
+}
+
+:global(body.whiteMode) .submit:hover {
+    background: #936d1a;
+    opacity: 1;
+}

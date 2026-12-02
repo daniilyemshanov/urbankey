@@ -369,3 +369,16 @@
         font-size: 14px;
     }
 }
+
+:global(body.whiteMode) .clients .card {
+    box-shadow: 0 4px 20px rgba(20, 20, 20, .05);
+}
+
+:global(body.whiteMode) .clients .card:hover {
+    box-shadow: 0 12px 30px rgba(20, 20, 20, .09);
+}
+
+:global(body.whiteMode) .clients .card:hover .button,
+:global(body.whiteMode) .clients .card .top .button:hover {
+    color: #ffffff;
+}

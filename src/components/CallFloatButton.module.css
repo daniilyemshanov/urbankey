@@ -48,3 +48,13 @@
         font-size: 8px;
     }
 }
+
+:global(body.whiteMode) .button {
+    background: linear-gradient(160deg, #b88e2e, #936d1a);
+    color: #ffffff;
+    box-shadow: 0 6px 18px rgba(20, 20, 20, .18);
+}
+
+:global(body.whiteMode) .button:hover {
+    box-shadow: 0 8px 24px rgba(168, 127, 36, .35);
+}

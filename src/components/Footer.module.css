@@ -1508,3 +1508,11 @@ footer {
 :global(body.whiteMode) .legalLinks a:hover {
     color: #8a610c;
 }
+
+:global(body.whiteMode) .logo form button {
+    color: #ffffff;
+}
+
+:global(body.whiteMode) .logo form button:hover {
+    background: #936d1a;
+}

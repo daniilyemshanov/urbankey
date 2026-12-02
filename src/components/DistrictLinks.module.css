@@ -46,3 +46,7 @@
     color: #111;
     border-color: var(--violet);
 }
+
+:global(body.whiteMode) .chipActive {
+    color: #ffffff;
+}

@@ -730,3 +730,13 @@
     display: flex;
     justify-content: center;
 }
+
+:global(body.whiteMode) .happen .btn {
+    background: var(--violet);
+    color: #ffffff;
+}
+
+:global(body.whiteMode) .happen .btn:hover {
+    background: #936d1a;
+    box-shadow: 0 12px 28px rgba(168, 127, 36, .28);
+}

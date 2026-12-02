@@ -83,6 +83,22 @@
     margin-bottom: 0;
 }
 
+:global(body.whiteMode) .card {
+    box-shadow: 0 6px 20px rgba(20, 20, 20, .05);
+}
+
+:global(body.whiteMode) .card:hover {
+    box-shadow: 0 10px 26px rgba(20, 20, 20, .09);
+}
+
+:global(body.whiteMode) .card h3 {
+    color: var(--white);
+}
+
+:global(body.whiteMode) .card h3 svg {
+    color: var(--violet);
+}
+
 @media (max-width: 900px) {
     .cards {
         grid-template-columns: 1fr;

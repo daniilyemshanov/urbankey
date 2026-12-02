@@ -389,7 +389,7 @@
     padding: 5px 10px;
     border-radius: 8px;
     background: rgba(0, 0, 0, .65);
-    color: var(--white);
+    color: #ffffff;
     font-size: 11.5px;
     font-weight: 600;
     text-transform: uppercase;
@@ -587,6 +587,56 @@
     background: var(--violet);
     color: #111;
     transform: translateY(-1px);
+}
+
+:global(body.whiteMode) .searchHero {
+    background: #ffffff;
+    border-color: rgba(20, 20, 20, .12);
+    box-shadow: 0 10px 28px rgba(20, 20, 20, .06);
+}
+
+:global(body.whiteMode) .searchSubmit,
+:global(body.whiteMode) .link,
+:global(body.whiteMode) .newBadge,
+:global(body.whiteMode) .loadMoreBtn:hover,
+:global(body.whiteMode) .resetBtn:hover {
+    color: #ffffff;
+}
+
+:global(body.whiteMode) .quickSearches button {
+    background: #ffffff;
+    color: var(--white);
+}
+
+:global(body.whiteMode) .quickSearches button:hover,
+:global(body.whiteMode) .activeChip {
+    background: rgba(168, 127, 36, .10);
+    border-color: rgba(168, 127, 36, .35);
+    color: var(--white);
+}
+
+:global(body.whiteMode) .card {
+    box-shadow: 0 8px 24px rgba(20, 20, 20, .06);
+}
+
+:global(body.whiteMode) .card:hover {
+    box-shadow: 0 14px 32px rgba(20, 20, 20, .10), 0 0 0 1px rgba(168, 127, 36, .28);
+}
+
+:global(body.whiteMode) .categoryBadge {
+    background: rgba(255, 255, 255, .92);
+    color: #141414;
+    border: 1px solid rgba(20, 20, 20, .08);
+}
+
+:global(body.whiteMode) .dealBadge {
+    background: rgba(255, 255, 255, .92);
+    color: #8c6614;
+    border-color: rgba(168, 127, 36, .35);
+}
+
+:global(body.whiteMode) .info span {
+    background: var(--dark-gray);
 }
 
 @media(max-width: 768px) {

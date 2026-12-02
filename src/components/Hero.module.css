@@ -59,6 +59,10 @@
     color: var(--violet);
 }
 
+:global(body.whiteMode) .titlAccent {
+    color: #d6a83a;
+}
+
 .subtitle {
     font-weight: 400;
     font-size: 16px;

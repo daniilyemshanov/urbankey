@@ -738,3 +738,24 @@ button:disabled {
         padding: 24px;
     }
 }
+
+:global(body.whiteMode) .profileCard {
+    background: var(--card);
+    box-shadow: 0 8px 28px rgba(20, 20, 20, .06);
+}
+
+:global(body.whiteMode) .avatar {
+    background: linear-gradient(135deg, #b88e2e, #8f6b18);
+    color: #ffffff;
+}
+
+:global(body.whiteMode) .editBtn,
+:global(body.whiteMode) .editBtns button:last-child {
+    background: var(--violet);
+    color: #ffffff;
+}
+
+:global(body.whiteMode) .editBtn:hover {
+    background: #936d1a;
+    box-shadow: 0 10px 26px rgba(168, 127, 36, .28);
+}

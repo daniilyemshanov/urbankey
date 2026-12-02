@@ -157,6 +157,22 @@
     transform: translateY(-1px);
 }
 
+:global(body.whiteMode) .rooms h2,
+:global(body.whiteMode) .rooms .badgeChip,
+:global(body.whiteMode) .texts .specifi .cards .card,
+:global(body.whiteMode) .text {
+    box-shadow: 0 6px 20px rgba(20, 20, 20, .05);
+}
+
+:global(body.whiteMode) .rooms h2,
+:global(body.whiteMode) .rooms .badgeChip {
+    background: #ffffff;
+}
+
+:global(body.whiteMode) .telegramCta:hover {
+    color: #ffffff;
+}
+
 .swiperWrapper {
     position: relative;
 }

@@ -361,6 +361,22 @@
     transform: translateY(-1px);
 }
 
+:global(body.whiteMode) .card {
+    box-shadow: 0 8px 24px rgba(20, 20, 20, .06);
+}
+
+:global(body.whiteMode) .card:hover {
+    box-shadow: 0 14px 32px rgba(20, 20, 20, .10), 0 0 0 1px rgba(168, 127, 36, .28);
+}
+
+:global(body.whiteMode) .linkk {
+    color: #ffffff;
+}
+
+:global(body.whiteMode) .linkk:hover {
+    background: #936d1a;
+}
+
 @media (max-width: 1600px) and (min-width: 993px) {
     .cards {
         padding: 0 112px 0 60px;

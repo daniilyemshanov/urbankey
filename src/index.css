@@ -14,15 +14,15 @@
 
 
   .whiteMode {
-    --dark-gray: #f5f5f5;
-    --black: #ffffff;
-    --white: #111111;
+    --dark-gray: #f0eee7;
+    --black: #f6f5f1;
+    --white: #141414;
 
-    --gray: #666666;
+    --gray: #5f5d57;
 
-    --violet: #b8860b;
+    --violet: #a87f24;
 
-    --border: #e5d29b;
+    --border: rgba(20, 20, 20, .10);
 
     --card: #ffffff;
   }
@@ -68,6 +68,11 @@ img[src*="Abstract Design"] {
 ::selection {
   background: rgba(214, 168, 58, .3);
   color: var(--white);
+}
+
+body.whiteMode ::selection {
+  background: rgba(168, 127, 36, .22);
+  color: #141414;
 }
 
 main[data-ssr-seo] {

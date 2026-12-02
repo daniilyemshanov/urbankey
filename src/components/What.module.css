@@ -768,4 +768,51 @@
         width: 90%;
         padding: 24px;
     }
-}   
+}
+
+:global(body.whiteMode) .reviewStats {
+    box-shadow: 0 8px 24px rgba(20, 20, 20, .06);
+}
+
+:global(body.whiteMode) .reviewStats:hover {
+    box-shadow: 0 12px 32px rgba(20, 20, 20, .10);
+}
+
+:global(body.whiteMode) .statIcon,
+:global(body.whiteMode) .activeFilter,
+:global(body.whiteMode) .editBtns button:last-child,
+:global(body.whiteMode) .confirmBtn {
+    background: var(--violet) !important;
+    color: #ffffff !important;
+    border-color: var(--violet) !important;
+    box-shadow: 0 6px 18px rgba(168, 127, 36, .22);
+}
+
+:global(body.whiteMode) .swiper :global(.swiper-button-prev),
+:global(body.whiteMode) .swiper :global(.swiper-button-next) {
+    box-shadow: 0 6px 18px rgba(20, 20, 20, .08);
+}
+
+:global(body.whiteMode) .swiper :global(.swiper-button-prev):hover,
+:global(body.whiteMode) .swiper :global(.swiper-button-next):hover {
+    background: var(--violet);
+    border-color: var(--violet);
+    box-shadow: 0 8px 22px rgba(168, 127, 36, .28);
+}
+
+:global(body.whiteMode) .swiper :global(.swiper-button-prev):hover::after,
+:global(body.whiteMode) .swiper :global(.swiper-button-next):hover::after {
+    color: #ffffff;
+}
+
+:global(body.whiteMode) .card {
+    box-shadow: 0 6px 22px rgba(20, 20, 20, .05);
+}
+
+:global(body.whiteMode) .card:hover {
+    box-shadow: 0 12px 30px rgba(20, 20, 20, .09);
+}
+
+:global(body.whiteMode) .modal {
+    box-shadow: 0 18px 48px rgba(20, 20, 20, .14);
+}

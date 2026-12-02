@@ -606,3 +606,18 @@
     display: flex;
     justify-content: center;
 }
+
+:global(body.whiteMode) .connect .requestForm .select option {
+    background: var(--card);
+    color: var(--white);
+}
+
+:global(body.whiteMode) .connect .requestForm .btn {
+    background: var(--violet);
+    color: #ffffff;
+}
+
+:global(body.whiteMode) .connect .requestForm .btn:hover {
+    background: #936d1a;
+    box-shadow: 0 12px 28px rgba(168, 127, 36, .28);
+}

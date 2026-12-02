@@ -178,3 +178,22 @@
         justify-content: center;
     }
 }
+
+:global(body.whiteMode) .textarea {
+    background: var(--dark-gray);
+}
+
+:global(body.whiteMode) .textarea:focus {
+    background: var(--card);
+    box-shadow: 0 0 0 3px rgba(168, 127, 36, .16);
+}
+
+:global(body.whiteMode) .send {
+    background: var(--violet);
+    color: #ffffff;
+}
+
+:global(body.whiteMode) .send:hover:not(:disabled) {
+    background: #936d1a;
+    box-shadow: 0 12px 28px rgba(168, 127, 36, .28);
+}

@@ -182,3 +182,12 @@
         width: 100%;
     }
 }
+
+:global(body.whiteMode) .loginBtn {
+    background: var(--violet);
+    color: #ffffff;
+}
+
+:global(body.whiteMode) .loginBtn:hover {
+    background: #936d1a;
+}
