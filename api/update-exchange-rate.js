@@ -2,6 +2,7 @@ import { createHash, timingSafeEqual } from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
 import { logEvent } from "./_aiLog.js";
 import { updateExchangeRate } from "./_exchangeRate.js";
+import { cleanupOrphanedStorage } from "./_storageCleanup.js";
 
 const SUPABASE_TIMEOUT_MS = 8000;
 
@@ -58,8 +59,41 @@ export default async function handler(req, res) {
     }
 
     try {
+        if (req.query?.task === "cleanup-storage") {
+            const dryRun = req.query?.dryRun === "1" || req.query?.dryRun === "true";
+            const parsedAge = Number(req.query?.minAgeHours);
+            const minAgeHours =
+                Number.isFinite(parsedAge) && parsedAge >= 1 && parsedAge <= 720 ? parsedAge : 24;
+
+            const cleanup = await cleanupOrphanedStorage({
+                supabase,
+                buckets: ["images", "videos"],
+                minAgeHours,
+                dryRun,
+            });
+            return res.status(200).json(cleanup);
+        }
+
         const result = await updateExchangeRate({ supabase });
-        return res.status(result.ok ? 200 : 502).json(result);
+        if (!result.ok) {
+            return res.status(502).json(result);
+        }
+
+        let storageCleanup = null;
+        if (typeof supabase.storage?.from === "function") {
+            try {
+                storageCleanup = await cleanupOrphanedStorage({
+                    supabase,
+                    buckets: ["images", "videos"],
+                    minAgeHours: 24,
+                    dryRun: false,
+                });
+            } catch (cleanupErr) {
+                storageCleanup = { ok: false, error: String(cleanupErr?.message || cleanupErr) };
+            }
+        }
+
+        return res.status(200).json({ ...result, storageCleanup });
     } catch (e) {
         logEvent("FX_RATE", { ok: false, code: "unexpected", reason: String(e?.message || e).slice(0, 160) });
         return res.status(500).json({ ok: false, status: "unexpected" });
