@@ -21,6 +21,7 @@ import { useState } from "react"
 
 
 import GalleryModal from "./GalleryModal"
+import { cleanListingDescription } from "../utils/listingText"
 
 const Property = ({ data }) => {
 
@@ -168,15 +169,18 @@ const Property = ({ data }) => {
                     <div className={s.rooms}>
 
 
-                        <h2>
-                            {roomsLabel(data.bedrooms, i18n.language)}
-                        </h2>
+                        {hasValue(roomsLabel(data.bedrooms, i18n.language)) && (
+                            <span className={s.badgeChip}>
+                                {roomsLabel(data.bedrooms, i18n.language)}
+                            </span>
+                        )}
 
 
-
-                        <h2>
-                            {data.type?.[i18n.language]}
-                        </h2>
+                        {hasValue(data.type?.[i18n.language]) && (
+                            <span className={s.badgeChip}>
+                                {data.type?.[i18n.language]}
+                            </span>
+                        )}
 
 
                     </div>
@@ -358,7 +362,7 @@ const Property = ({ data }) => {
 
                 <p>
 
-                    {data.about?.[i18n.language]}
+                    {cleanListingDescription(data.about?.[i18n.language] || data.about?.ru)}
 
                 </p>
 

@@ -253,7 +253,7 @@
             display: flex;
             flex-direction: column;
 
-            h2 {
+            h2, h3 {
                 font-family: var(--font-family);
                 font-weight: 600;
                 font-size: 28px;
@@ -261,7 +261,7 @@
                 color: var(--white);
             }
 
-            h3 {
+            .roleSubtitle {
                 margin-top: 6px;
                 margin-bottom: 26px;
                 font-family: var(--font-family);

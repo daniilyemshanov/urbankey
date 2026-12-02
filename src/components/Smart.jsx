@@ -65,7 +65,7 @@ const Smart = () => {
 
             <motion.div className={s.cards}>
 
-                {smart.map((item, index) => (
+                {smart.map((item) => (
                     <motion.div key={item.id} className={s.card}>
                         <motion.div className={s.logo}>
                             <motion.img
@@ -73,7 +73,7 @@ const Smart = () => {
                                 alt={item.title}
                                 className={s.image}
                             />
-                            <h2>{item.title}</h2>
+                            <h3>{item.title}</h3>
                         </motion.div>
 
                         <p>{item.description}</p>

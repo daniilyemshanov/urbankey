@@ -4,12 +4,12 @@
 
 export const LEGAL_INFO = {
     brand: "UrbanKey",
-    companyName: "",   // полное наименование юрлица или ФИО индивидуального предпринимателя
-    inn: "",           // ИНН (STIR)
-    address: "",       // юридический адрес (если хотите указать)
-    email: "",         // e-mail для обращений, в том числе по персональным данным
-    phone: "",         // телефон для обращений
+    companyName: '"URBAN KEY" MAS\'ULIYATI CHEKLANGAN JAMIYAT',
+    inn: "",
+    address: "Ташкент, Республика Узбекистан",
+    email: "v.emshanov95@gmail.com",
+    phone: "+998 78 707 04 47",
 };
 
 // Дата последнего обновления документов (меняйте при правке текстов)
-export const LEGAL_UPDATED = "30.10.2026";
+export const LEGAL_UPDATED = "02.12.2026";

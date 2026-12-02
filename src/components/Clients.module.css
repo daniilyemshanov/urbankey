@@ -86,7 +86,7 @@
     color: var(--gray);
 }
 
-.clients .card .top h2 {
+.clients .card .top h3 {
     font-size: 32px;
     color: var(--white);
     margin-top: 8px;
@@ -270,7 +270,7 @@
         gap: 20px;
     }
 
-    .clients .card .top h2 {
+    .clients .card .top h3 {
         font-size: 28px;
     }
 
@@ -340,7 +340,7 @@
         font-size: 13px;
     }
 
-    .clients .card .top h2 {
+    .clients .card .top h3 {
         font-size: 22px;
     }
 

@@ -29,6 +29,8 @@ import "swiper/css/navigation";
 
 import s from "./CommercialSection.module.css";
 import ListingCard from "./ListingCard";
+import { hasValue } from "../utils/hasValue";
+import { cleanListingDescription } from "../utils/listingText";
 
 
 
@@ -157,16 +159,21 @@ const CommercialSection = () => {
                             const title =
                                 item.title?.[i18n.language] || item.title?.ru;
 
-                            const meta = [
-                                {
+                            const meta = [];
+
+                            if (hasValue(item.floor)) {
+                                meta.push({
                                     icon: <FloorIcon size={15} />,
                                     label: `${item.floor} ${i18n.language === "ru" ? "этаж" : i18n.language === "uz" ? "qavat" : "floor"}`
-                                },
-                                {
+                                });
+                            }
+
+                            if (hasValue(item.area)) {
+                                meta.push({
                                     icon: <Ruler size={15} />,
                                     label: `${item.area} m²`
-                                }
-                            ];
+                                });
+                            }
 
                             if (item.ceiling_height) {
                                 meta.push({
@@ -205,11 +212,11 @@ const CommercialSection = () => {
                                         location={item.district?.[i18n.language] || item.district?.ru}
                                         meta={meta}
                                         tags={tags}
-                                        description={
+                                        description={cleanListingDescription(
                                             item.description?.[i18n.language] ||
                                             item.description?.en ||
                                             item.description?.ru
-                                        }
+                                        )}
                                         price={formatPriceIn(item.price, currency, rate)}
                                         detailsLink={localizedPath(`/commercial/${item.id}`, i18n.language)}
                                         detailsLabel={t("viewDetails")}

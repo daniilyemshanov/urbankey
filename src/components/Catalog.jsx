@@ -16,6 +16,8 @@ import { districtPagePath } from "../utils/districtPages";
 import { parsePropertyQuery, searchFiltersFromUrl, searchFiltersToParams } from "../utils/propertySearch";
 import { searchPublicListings, PROPERTY_SEARCH_PAGE_SIZE } from "../api/propertySearch";
 import FavoriteButton from "./FavoriteButton";
+import { cleanListingDescription } from "../utils/listingText";
+import { hasValue } from "../utils/hasValue";
 import { SkeletonGrid } from "./SkeletonCard";
 import { isListingViewed, markListingViewed } from "../utils/viewedListings";
 import useVillaLocations from "../hooks/useVillaLocations";
@@ -58,7 +60,7 @@ const toItem = (row, lang) => {
     const category = row.category;
     const raw = row;
     const title = raw[`title_${lang}`] || raw.title_ru || raw.title_en || raw.title_uz || "";
-    const description = raw[`description_${lang}`] || raw.description_ru || raw.description_en || raw.description_uz || "";
+    const description = cleanListingDescription(raw[`description_${lang}`] || raw.description_ru || raw.description_en || raw.description_uz || "");
     const typeLabel = category === "commercial"
         ? raw[`class_${lang}`] || raw.class_ru || raw.class_en || raw.class_uz || ""
         : raw[`type_${lang}`] || raw.type_ru || raw.type_en || raw.type_uz || "";
@@ -225,7 +227,7 @@ const Catalog = ({ presetCategory = null, presetKind = null, presetDistrict = nu
                             const typeText = Object.values(item.type || {}).join(" ");
                             const locationIndex = { ru: 0, en: 1, uz: 2 }[lang] ?? 0;
                             const district = locations[locationIndex] || locations.find((value) => value) || "";
-                            return { ...item, category: "residential", title: item.title?.[lang] || item.title?.ru || "", description: item.description?.[lang] || item.description?.ru || "", typeLabel: item.type?.[lang] || item.type?.ru || "", searchText: `${titleText} ${descriptionText} ${typeText} ${locations.join(" ")}`, bedroomsLabel: itemRoomsLabel(item, lang), bathroomsValue: firstInteger(item.bathrooms?.ru || item.bathrooms?.en || item.bathrooms?.uz), price: item.price, isRent: item.is_rent === true || item.is_rent === "true", is_rent: item.is_rent, bedroomsValue: firstInteger(item.bedrooms?.ru || item.bedrooms?.en || item.bedrooms?.uz), district, districtKey: detectDistrict(locations), link: localizedPath(`/property/${item.id}`, lang) };
+                            return { ...item, category: "residential", title: item.title?.[lang] || item.title?.ru || "", description: cleanListingDescription(item.description?.[lang] || item.description?.ru || ""), typeLabel: item.type?.[lang] || item.type?.ru || "", searchText: `${titleText} ${descriptionText} ${typeText} ${locations.join(" ")}`, bedroomsLabel: itemRoomsLabel(item, lang), bathroomsValue: firstInteger(item.bathrooms?.ru || item.bathrooms?.en || item.bathrooms?.uz), price: item.price, isRent: item.is_rent === true || item.is_rent === "true", is_rent: item.is_rent, bedroomsValue: firstInteger(item.bedrooms?.ru || item.bedrooms?.en || item.bedrooms?.uz), district, districtKey: detectDistrict(locations), link: localizedPath(`/property/${item.id}`, lang) };
                         }),
                         ...commercials.map((item) => {
                             const localized = (value) => typeof value === "object" && value !== null ? value[lang] || value.ru || value.en || value.uz || "" : value || "";
@@ -233,7 +235,7 @@ const Catalog = ({ presetCategory = null, presetKind = null, presetDistrict = nu
                             const address = localized(item.address);
                             const typeLabel = localized(item.class);
                             const title = localized(item.title);
-                            const description = localized(item.description);
+                            const description = cleanListingDescription(localized(item.description));
                             return { ...item, category: "commercial", title, description, typeLabel, searchText: `${Object.values(item.title || {}).join(" ")} ${Object.values(item.description || {}).join(" ")} ${Object.values(item.district || {}).join(" ")} ${Object.values(item.address || {}).join(" ")} ${Object.values(item.class || {}).join(" ")} ${Object.values(item.landmark || {}).join(" ")}`, price: item.discount_price || item.price, isRent: item.is_rent === true || item.is_rent === "true", district, address, statusLabel: localized(item.status), districtKey: detectDistrict([district, address, localized(item.landmark)]), link: localizedPath(`/commercial/${item.id}`, lang) };
                         })
                     ].filter((item) => category === "all" || item.category === category)
@@ -366,7 +368,6 @@ const Catalog = ({ presetCategory = null, presetKind = null, presetDistrict = nu
     return (
         <section className={s.catalog} id="discover">
             <div className={s.container}>
-                {!loading && rows.length > 0 && activeDistrict !== "all" && total === 0 && <meta name="robots" content="noindex, follow" />}
                 <div className={s.topBar}>
                     {!presetCategory && <div className={s.tabs} role="group" aria-label={t("catalog.category")}>
                         {["all", "residential", "commercial"].map((value) => (
@@ -430,8 +431,10 @@ const Catalog = ({ presetCategory = null, presetKind = null, presetDistrict = nu
                                 {item.category === "residential" && item.bathroomsValue > 1 && item.bathroomsValue <= 4 && <span>{t(`bathroom${item.bathroomsValue}`)}</span>}
                                 {item.district && <span><MapPin size={15} />{item.district}</span>}
                                 {item.address && <span className={s.addressInfo}>{item.address}</span>}
-                                {item.floor && <span><FloorIcon size={15} />{residentialFloorLabel({ floor: item.floor, totalFloors: item.totalFloors }, lang)}</span>}
-                                {item.area && <span><Ruler size={15} />{item.area} m²</span>}
+                                {hasValue(item.floor) && residentialFloorLabel({ floor: item.floor, totalFloors: item.totalFloors }, lang) && (
+                                    <span><FloorIcon size={15} />{residentialFloorLabel({ floor: item.floor, totalFloors: item.totalFloors }, lang)}</span>
+                                )}
+                                {hasValue(item.area) && <span><Ruler size={15} />{item.area} m²</span>}
                                 {item.typeLabel && <span>{item.typeLabel}</span>}
                                 {item.statusLabel && <span>{item.statusLabel}</span>}
                             </div>

@@ -186,7 +186,8 @@
     letter-spacing: 0.02em;
 }
 
-.card h2 {
+.card h2,
+.simTitle {
     font-weight: 600;
     font-size: 18px;
     line-height: 135%;

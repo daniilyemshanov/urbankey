@@ -1,6 +1,12 @@
 .catalog {
     width: 100%;
-    padding: 20px 20px 100px;
+    padding: 20px 84px 100px;
+}
+
+@media (max-width: 1024px) {
+    .catalog {
+        padding: 20px 20px 100px;
+    }
 }
 
 .searchHero {
@@ -74,19 +80,10 @@
 .districtNav {
     display: flex;
     gap: 8px;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    margin: 0 -4px 20px;
-    padding: 2px 4px 8px;
-    scrollbar-width: thin;
-    scrollbar-color: #d6a83a rgba(255, 255, 255, .08);
-    overscroll-behavior-x: contain;
+    flex-wrap: wrap;
+    margin: 0 0 20px;
+    padding: 2px 0;
 }
-
-.districtNav::-webkit-scrollbar { height: 6px; }
-.districtNav::-webkit-scrollbar-track { border-radius: 999px; background: rgba(255, 255, 255, .08); }
-.districtNav::-webkit-scrollbar-thumb { border-radius: 999px; background: #d6a83a; }
-.districtNav::-webkit-scrollbar-thumb:hover { background: #f0c95d; }
 
 .districtChip {
     flex: 0 0 auto;

@@ -99,7 +99,7 @@ const Value = () => {
                             ease: [0.22, 1, 0.36, 1]
                         }}
 
-                        viewport={{ amount: 0.2 }}
+                        viewport={{ once: true, amount: 0.2 }}
 
                         whileHover={{
                             y: -12,
@@ -115,7 +115,7 @@ const Value = () => {
                                 className={s.image}
                             />
 
-                            <h2>{item.title}</h2>
+                            <h3>{item.title}</h3>
 
                         </div>
 

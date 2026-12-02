@@ -21,6 +21,7 @@ import { rankSimilar } from "../utils/similarListings";
 import { itemRoomsLabel } from "../utils/rooms";
 import { hasValue } from "../utils/hasValue"
 import { isListingViewed, markListingViewed } from "../utils/viewedListings";
+import { cleanListingDescription } from "../utils/listingText";
 
 const readMoreLabels = {
     ru: { more: "Подробнее", less: "Скрыть" },
@@ -330,11 +331,11 @@ const Feautured = ({ data, commercial, items }) => {
                                 </div>
                             )}
 
-                            <h2>
+                            <span className={s.simTitle}>
 
                                 {item.title?.[i18n.language]}
 
-                            </h2>
+                            </span>
 
 
                             <div className={s.meta}>
@@ -343,18 +344,22 @@ const Feautured = ({ data, commercial, items }) => {
 
                                     <>
 
-                                        <span className={s.metaItem}>
-                                            <FloorIcon size={16} className={s.metaIcon} />
-                                            <span>
-                                                {item.floor}
-                                                {i18n.language === "ru" ? " этаж" : i18n.language === "uz" ? " qavat" : " floor"}
+                                        {hasValue(item.floor) && (
+                                            <span className={s.metaItem}>
+                                                <FloorIcon size={16} className={s.metaIcon} />
+                                                <span>
+                                                    {item.floor}
+                                                    {i18n.language === "ru" ? " этаж" : i18n.language === "uz" ? " qavat" : " floor"}
+                                                </span>
                                             </span>
-                                        </span>
+                                        )}
 
-                                        <span className={s.metaItem}>
-                                            <Ruler size={16} className={s.metaIcon} />
-                                            <span>{item.area ? `${item.area} m²` : "—"}</span>
-                                        </span>
+                                        {hasValue(item.area) && (
+                                            <span className={s.metaItem}>
+                                                <Ruler size={16} className={s.metaIcon} />
+                                                <span>{`${item.area} m²`}</span>
+                                            </span>
+                                        )}
 
                                         {item.class?.[i18n.language] && (
                                             <span className={s.metaItem}>
@@ -415,7 +420,7 @@ const Feautured = ({ data, commercial, items }) => {
                                     className={`${s.description} ${expanded[item.id] ? s.expanded : ''}`}
                                 >
 
-                                    {item.description?.[i18n.language]}
+                                    {cleanListingDescription(item.description?.[i18n.language])}
 
                                 </p>
 

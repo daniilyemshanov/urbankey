@@ -33,11 +33,15 @@ test("WebSite: имя сайта, URL и ссылка на организаци�
     assert.deepEqual(site.publisher, { "@id": "https://urbankey.uz/#organization" });
 });
 
-test("главная отдаёт Organization и WebSite в серверном HTML, другие страницы — нет", () => {
+test("главная отдаёт Organization, WebSite и FAQPage в серверном HTML, информационные — свою разметку, а юридические — без лишней схемы", () => {
     for (const lang of ["ru", "en", "uz"]) {
         const blocks = ld(buildStaticHead({ page: "home", lang }).lines);
-        assert.deepEqual(blocks.map((b) => b["@type"]).sort(), ["RealEstateAgent", "WebSite"], lang);
+        assert.deepEqual(blocks.map((b) => b["@type"]).sort(), ["FAQPage", "RealEstateAgent", "WebSite"], lang);
     }
-    assert.equal(ld(buildStaticHead({ page: "Properties", lang: "ru" }).lines).length, 0);
+    assert.deepEqual(ld(buildStaticHead({ page: "Properties", lang: "ru" }).lines).map((b) => b["@type"]).sort(), ["BreadcrumbList", "CollectionPage"]);
+    assert.deepEqual(ld(buildStaticHead({ page: "AboutUs", lang: "ru" }).lines).map((b) => b["@type"]), ["AboutPage"]);
+    assert.deepEqual(ld(buildStaticHead({ page: "Services", lang: "ru" }).lines).map((b) => b["@type"]), ["Service"]);
+    assert.deepEqual(ld(buildStaticHead({ page: "ContactUs", lang: "ru" }).lines).map((b) => b["@type"]), ["ContactPage"]);
     assert.equal(ld(buildStaticHead({ page: "Privacy", lang: "ru" }).lines).length, 0);
+    assert.equal(ld(buildStaticHead({ page: "Terms", lang: "ru" }).lines).length, 0);
 });

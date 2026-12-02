@@ -134,7 +134,7 @@ const Unlock = () => {
                                 }}
                             />
 
-                            <h2>{item.name}</h2>
+                            <h3>{item.name}</h3>
 
                         </motion.div>
 

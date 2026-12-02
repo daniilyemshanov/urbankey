@@ -167,7 +167,7 @@ const What = () => {
             });
         }
         return value.toLocaleDateString(
-            i18n.language === "ru" ? "ru-RU" : "en-US",
+            i18n.language === "ru" ? "ru-RU" : i18n.language === "uz" ? "uz-UZ" : "en-US",
             {
                 day: "numeric",
                 month: "long",
@@ -222,6 +222,7 @@ const What = () => {
                 }}
 
                 viewport={{
+                    once: true,
                     amount: 0.2
                 }}
 
@@ -275,7 +276,19 @@ const What = () => {
             )}
 
 
-            <div className={s.topPanel}>
+            {reviews.length === 0 ? (
+                <div className={s.emptyReviews}>
+                    <div className={s.statIcon}>
+                        <Star size={28} fill="currentColor" />
+                    </div>
+                    <div className={s.statInfo}>
+                        <p className={s.emptyTitle}>{t("what.stats.emptyTitle")}</p>
+                        <p className={s.emptySubtitle}>{t("what.stats.emptySubtitle")}</p>
+                    </div>
+                </div>
+            ) : (
+                <>
+                    <div className={s.topPanel}>
 
                 <div className={s.reviewStats}>
 
@@ -285,13 +298,13 @@ const What = () => {
 
                     <div className={s.statInfo}>
 
-                        <h2>
+                        <span className={s.statValue}>
                             {averageRating}
-                        </h2>
+                        </span>
 
-                        <h4>
+                        <span className={s.statTitle}>
                             {t("what.stats.title")}
-                        </h4>
+                        </span>
 
                         <p>
                             <MessagesSquare size={16} />
@@ -428,20 +441,19 @@ const What = () => {
                             className={s.card}
                             initial={{
                                 opacity: 0,
-                                y: 120,
-                                filter: "blur(10px)"
+                                y: 28
                             }}
                             whileInView={{
                                 opacity: 1,
-                                y: 0,
-                                filter: "blur(0px)"
+                                y: 0
                             }}
                             transition={{
-                                duration: 0.9,
-                                delay: index * 0.1,
+                                duration: 0.55,
+                                delay: index * 0.08,
                                 ease: [0.22, 1, 0.36, 1]
                             }}
                             viewport={{
+                                once: true,
                                 amount: 0.2
                             }}
                             whileHover={{
@@ -626,6 +638,8 @@ const What = () => {
 
 
             </Swiper>
+                </>
+            )}
 
 
 

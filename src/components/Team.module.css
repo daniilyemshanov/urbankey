@@ -280,7 +280,7 @@
 
 
 
-                h2 {
+                h2, h3 {
 
 
                     color:#d6a83a;
@@ -327,7 +327,7 @@
 
 
 
-            h2 {
+            h2, h3 {
 
 
                 font-weight:600;
@@ -371,7 +371,7 @@
 
 
 
-            h3 {
+            h3, .roleText {
 
 
                 font-weight:500;

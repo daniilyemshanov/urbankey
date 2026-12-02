@@ -2,7 +2,19 @@ import { SITE_ORIGIN, LANGS, DEFAULT_LANG } from "./_publicDb.js";
 import { getDistrictPage, districtBasePath } from "../src/utils/districtPages.js";
 import { getStaticPage, staticBasePath } from "../src/utils/staticPages.js";
 import { detectDistrict, districtLabel } from "../src/utils/districts.js";
-import { buildResidenceJsonLd, buildCommercialJsonLd, buildBreadcrumbJsonLd, buildOrganizationJsonLd, buildWebSiteJsonLd } from "../src/utils/structuredData.js";
+import {
+    buildResidenceJsonLd,
+    buildCommercialJsonLd,
+    buildBreadcrumbJsonLd,
+    buildOrganizationJsonLd,
+    buildWebSiteJsonLd,
+    buildFaqJsonLd,
+    buildCollectionPageJsonLd,
+    buildAboutPageJsonLd,
+    buildServiceJsonLd,
+    buildContactPageJsonLd,
+} from "../src/utils/structuredData.js";
+import { cleanListingDescription } from "../src/utils/listingText.js";
 import { formatPriceIn } from "../src/utils/currency.js";
 
 const SITE_NAME = "UrbanKey";
@@ -75,7 +87,7 @@ export function stripForeignCurrency(text) {
 }
 
 const stripTrio = (obj) =>
-    Object.fromEntries(Object.entries(obj || {}).map(([lang, value]) => [lang, stripForeignCurrency(value)]));
+    Object.fromEntries(Object.entries(obj || {}).map(([lang, value]) => [lang, cleanListingDescription(stripForeignCurrency(value))]));
 
 // Цена для текста роботов: только в сумах; без курса цену в долларах не показываем.
 export function priceInSoums(rawPrice, rate) {
@@ -173,7 +185,7 @@ export function buildListingBody({ kind, id, lang, meta, rate = null }) {
     const factsLine = factParts.map(text).filter(Boolean).join(" · ");
     const image = safeImage(meta.image);
 
-    const description = stripForeignCurrency(pick(meta.description)).replace(/\s+/g, " ").trim().slice(0, 1500);
+    const description = cleanListingDescription(stripForeignCurrency(pick(meta.description))).replace(/\s+/g, " ").trim().slice(0, 1500);
 
     const districtKey = detectDistrict([
         pick(meta.location), pick(facts.district), pick(facts.address), title, description,
@@ -207,7 +219,7 @@ export function buildListingHead({ kind, id, lang, meta, rate = null }) {
     const title = rawTitle ? `${rawTitle} — ${SITE_NAME}` : null;
     if (!title) return null;
 
-    const description = shortDescription(stripForeignCurrency(pick(meta?.description))) || DEFAULT_DESCRIPTION[effectiveLang];
+    const description = shortDescription(cleanListingDescription(stripForeignCurrency(pick(meta?.description)))) || DEFAULT_DESCRIPTION[effectiveLang];
     const image = safeImage(meta?.image) || FALLBACK_IMAGE;
     const basePath = `/${kind}/${id}`;
     const canonical = `${SITE_ORIGIN}/${effectiveLang}${basePath}`;
@@ -289,15 +301,54 @@ function buildPageHead({ page, basePath, lang, jsonLd }) {
 
 export function buildDistrictHead({ kind, key, lang }) {
     const page = getDistrictPage(kind, key, lang);
-    return page ? buildPageHead({ page, basePath: districtBasePath(kind, key), lang }) : null;
+    if (!page) return null;
+    const basePath = districtBasePath(kind, key);
+    const jsonLd = [
+        buildCollectionPageJsonLd({
+            name: page.title,
+            description: page.description,
+            url: `${SITE_ORIGIN}/${lang}${basePath}`,
+            lang,
+        }),
+        buildBreadcrumbJsonLd(
+            [
+                { name: SITE_NAME, path: "/" },
+                { name: PROPERTIES_LABEL[lang] || PROPERTIES_LABEL.ru, path: "/Properties" },
+                { name: districtLabel(key, lang), path: basePath },
+            ],
+            lang
+        ),
+    ];
+    return buildPageHead({ page, basePath, lang, jsonLd });
 }
 
 export function buildStaticHead({ page: pageKey, lang }) {
     const page = getStaticPage(pageKey, lang);
     if (!page) return null;
-    // на главной — Organization и WebSite (имя бренда, соцсети) прямо в HTML для роботов
-    const jsonLd = pageKey === "home" ? [buildOrganizationJsonLd(), buildWebSiteJsonLd()] : undefined;
-    return buildPageHead({ page, basePath: staticBasePath(pageKey), lang, jsonLd });
+    const basePath = staticBasePath(pageKey);
+    const canonical = basePath ? `${SITE_ORIGIN}/${lang}${basePath}` : `${SITE_ORIGIN}/${lang}`;
+    let jsonLd;
+    if (pageKey === "home") {
+        jsonLd = [buildOrganizationJsonLd(), buildWebSiteJsonLd(), buildFaqJsonLd(lang)];
+    } else if (pageKey === "Properties") {
+        jsonLd = [
+            buildCollectionPageJsonLd({ name: page.title, description: page.description, url: canonical, lang }),
+            buildBreadcrumbJsonLd(
+                [
+                    { name: SITE_NAME, path: "/" },
+                    { name: PROPERTIES_LABEL[lang] || PROPERTIES_LABEL.ru, path: "/Properties" },
+                ],
+                lang
+            ),
+        ];
+    } else if (pageKey === "AboutUs") {
+        jsonLd = [buildAboutPageJsonLd(lang)];
+    } else if (pageKey === "Services") {
+        jsonLd = [buildServiceJsonLd(lang)];
+    } else if (pageKey === "ContactUs") {
+        jsonLd = [buildContactPageJsonLd(lang)];
+    }
+    return buildPageHead({ page, basePath, lang, jsonLd });
 }
 
 export function injectRootContent(html, body) {

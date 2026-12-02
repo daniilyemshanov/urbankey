@@ -1,11 +1,12 @@
 .button {
     position: fixed;
-    right: 24px;
-    bottom: 90px;
+    right: 20px;
+    bottom: 92px;
     z-index: 999;
-    width: 54px;
+    min-width: 60px;
     height: 54px;
-    border-radius: 50%;
+    padding: 0 8px;
+    border-radius: 999px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -36,13 +37,14 @@
 
 @media (max-width: 640px) {
     .button {
-        right: 16px;
+        right: 12px;
         bottom: calc(16px + 54px + 54px + 10px + env(safe-area-inset-bottom));
-        width: 48px;
-        height: 48px;
+        min-width: 54px;
+        height: 46px;
+        padding: 0 7px;
     }
 
     .label {
-        font-size: 9px;
+        font-size: 8.5px;
     }
 }

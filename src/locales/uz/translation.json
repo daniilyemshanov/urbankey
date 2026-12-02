@@ -271,7 +271,7 @@
     "ourOffices": "Atmosfera",
     "getTitle": "Urban Key bilan bog‘laning",
     "getDescription": "Urban Key aloqa sahifasiga xush kelibsiz. Biz sizning barcha savollaringiz, takliflaringiz va murojaatlaringizga yordam berishga tayyormiz. Uy sotib olish, sotish yoki investitsiya imkoniyatlarini ko‘rib chiqish uchun biz bilan bog‘laning.",
-    "rights": "@2026 Urban Key. Barcha huquqlar himoyalangan.",
+    "rights": "© 2026 Urban Key. Barcha huquqlar himoyalangan.",
     "exchangeRateNote": "MB kursi: 1 USD = {{rate}} so'm ({{date}} holatiga)",
     "terms": "Foydalanish shartlari",
     "happenTitle": "Keling, buni amalga oshiraylik",
@@ -895,7 +895,9 @@
         "description": "Mijozlarimizning fikrlarini o‘qing va nima uchun ular UrbanKey orqali ko‘chmas mulk sotib olish va ijaraga olishni tanlashlarini bilib oling.",
         "stats": {
             "title": "A'lo reyting",
-            "reviews": "ta sharh"
+            "reviews": "ta sharh",
+            "emptyTitle": "Hozircha sharhlar yo'q",
+            "emptySubtitle": "UrbanKey bilan ishlash tajribangizni birinchi bo'lib baham ko'ring"
         },
         "filters": {
             "all": "Barchasi"
@@ -1206,7 +1208,7 @@
     },
     "photo": "Surat",
     "aiSearchBar": {
-        "placeholder": "Nima izlayotganingizni yozing: «Yunusobodda $60k gacha 2 xonali»",
+        "placeholder": "Masalan: Yunusobod $60k, 2 xonali",
         "button": "Qidirish"
     },
     "partnersEyebrow": "ISHONCHLI HAMKORLAR",

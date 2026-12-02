@@ -69,20 +69,16 @@ const Connect = () => {
     const fadeUp = {
         hidden: {
             opacity: 0,
-            y: 100,
-            scale: 0.9,
-            filter: "blur(12px)"
+            y: 28
         },
 
         visible: (custom) => ({
             opacity: 1,
             y: 0,
-            scale: 1,
-            filter: "blur(0px)",
 
             transition: {
-                duration: 0.9,
-                delay: custom * 0.12,
+                duration: 0.5,
+                delay: custom * 0.08,
                 ease: [0.22, 1, 0.36, 1]
             }
         })
@@ -97,24 +93,22 @@ const Connect = () => {
 
                 initial={{
                     opacity: 0,
-                    y: 80,
-                    filter: "blur(10px)"
+                    y: 28
                 }}
 
                 whileInView={{
                     opacity: 1,
-                    y: 0,
-                    filter: "blur(0px)"
+                    y: 0
                 }}
 
                 transition={{
-                    duration: 1,
+                    duration: 0.6,
                     ease: [0.22, 1, 0.36, 1]
                 }}
 
                 viewport={{
                     once: true,
-                    amount: 0.3
+                    amount: 0.1
                 }}
             >
 

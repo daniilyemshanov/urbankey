@@ -1,0 +1,38 @@
+# UrbanKey
+
+> Real estate agency and property catalog in Tashkent, Uzbekistan (`https://urbankey.uz`), available in Russian (`/ru`), Uzbek (`/uz`), and English (`/en`).
+
+UrbanKey helps clients buy, sell, rent, and invest in residential apartments, new-build complexes, and commercial properties across Tashkent. All prices default to Uzbek soums (`UZS`) anchored to the Central Bank of Uzbekistan (CBU) exchange rate, with optional display conversion to `USD`.
+
+## Core Sections
+- [Home (RU)](https://urbankey.uz/ru): Main landing page with natural-language property search, featured residential & commercial listings, client reviews, and FAQ.
+- [Home (UZ)](https://urbankey.uz/uz): Uzbek-language homepage.
+- [Home (EN)](https://urbankey.uz/en): English-language homepage.
+- [Property Catalog (RU)](https://urbankey.uz/ru/Properties): Full catalog of apartments, houses, new buildings, and commercial premises in Tashkent with filters by district, price, rooms, and deal type (sale/rent).
+- [Services (RU)](https://urbankey.uz/ru/Services): Valuation, property marketing, property management, negotiation, and full transaction support through closing.
+- [About Us (RU)](https://urbankey.uz/ru/AboutUs): Agency background (6+ years on the Tashkent market), developer partners (Murad Buildings, NRG BI, Al-Bina, Kayan Development, Makani, Human2Human), and broker team.
+- [Contact Us (RU)](https://urbankey.uz/ru/ContactUs): Online inquiry form and direct communication channels.
+
+## Covered Districts in Tashkent
+Dedicated apartment (`/Properties/apartments/<slug>`) and commercial (`/Properties/commercial/<slug>`) pages exist in `/ru`, `/uz`, and `/en` for all 12 districts:
+- `yunusabad` (Yunusabad / Юнусабад)
+- `chilanzar` (Chilanzar / Чиланзар)
+- `mirzo-ulugbek` (Mirzo-Ulugbek / Мирзо-Улугбек)
+- `shaykhantakhur` (Shaykhantakhur / Шайхантахур)
+- `yakkasaray` (Yakkasaray / Яккасарай)
+- `mirabad` (Mirabad / Мирабад)
+- `sergeli` (Sergeli / Сергели)
+- `yashnabad` (Yashnabad / Яшнабад)
+- `uchtepa` (Uchtepa / Учтепа)
+- `almazar` (Almazar / Алмазар)
+- `bektemir` (Bektemir / Бектемир)
+- `yangihayot` (Yangihayot / Янгихаёт)
+
+## Contacts & Official Channels
+- Phone: +998 78 707 04 47
+- Telegram (broker consultation): https://t.me/VladislavBroker
+- Telegram (residential channel): https://t.me/UrbanKeyNedvizhimost_Tashkent
+- Telegram (commercial channel): https://t.me/Vladislav_commercia
+- Instagram: https://www.instagram.com/urban_keyuz/
+- Facebook: https://www.facebook.com/profile.php?id=61586642021148
+- Sitemap: https://urbankey.uz/sitemap.xml

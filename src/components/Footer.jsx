@@ -2,7 +2,7 @@ import s from './Footer.module.css';
 import { useForm } from "react-hook-form";
 import { useState, useContext } from "react";
 import { toast } from 'react-toastify';
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import Gray from './Gray';
 import { MyContext } from "../Context";
@@ -233,12 +233,8 @@ const Footer = () => {
                         {t("properties")}
                     </button>
 
-                    <button onClick={() => scrollTo("/Properties", "discover")}>
+                    <button onClick={() => scrollTo(localizedPath("/Properties", i18n.language), "discover")}>
                         {t("portfolio")}
-                    </button>
-
-                    <button onClick={() => scrollTo("/Properties", "happen")}>
-                        {t("message")}
                     </button>
 
                 </motion.div>
@@ -296,8 +292,8 @@ const Footer = () => {
             </motion.div>
 
             <div className={s.legalLinks}>
-                <a href={localizedPath("/Privacy", i18n.language)}>{LEGAL_LINK_LABELS[i18n.language]?.privacy || LEGAL_LINK_LABELS.ru.privacy}</a>
-                <a href={localizedPath("/Terms", i18n.language)}>{LEGAL_LINK_LABELS[i18n.language]?.terms || LEGAL_LINK_LABELS.ru.terms}</a>
+                <Link to={localizedPath("/Privacy", i18n.language)}>{LEGAL_LINK_LABELS[i18n.language]?.privacy || LEGAL_LINK_LABELS.ru.privacy}</Link>
+                <Link to={localizedPath("/Terms", i18n.language)}>{LEGAL_LINK_LABELS[i18n.language]?.terms || LEGAL_LINK_LABELS.ru.terms}</Link>
             </div>
 
             <Gray />

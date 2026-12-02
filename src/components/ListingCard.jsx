@@ -6,6 +6,7 @@ import { MapPin } from "lucide-react";
 import s from "./ListingCard.module.css";
 import FavoriteButton from "./FavoriteButton";
 import { useIsListingNew, markListingViewed } from "../utils/viewedListings";
+import { cleanListingDescription } from "../utils/listingText";
 
 const readMoreLabels = {
     ru: { more: "Подробнее", less: "Скрыть" },
@@ -42,6 +43,8 @@ const ListingCard = ({
     const isListingNew = useIsListingNew(id, type, badge !== false);
     const showNewBadge = badge !== false && (id ? isListingNew : Boolean(badge));
 
+    const cleanedDescription = cleanListingDescription(description);
+
     useLayoutEffect(() => {
 
         if (!descRef.current) return;
@@ -50,7 +53,7 @@ const ListingCard = ({
             descRef.current.scrollHeight - descRef.current.clientHeight > 1
         );
 
-    }, [description]);
+    }, [cleanedDescription]);
 
     const labels = readMoreLabels[i18n.language] || readMoreLabels.ru;
 
@@ -123,14 +126,14 @@ const ListingCard = ({
                     </div>
                 )}
 
-                {description && (
+                {cleanedDescription && (
                     <div className={s.descriptionWrap}>
 
                         <p
                             ref={descRef}
                             className={`${s.desc} ${expanded ? s.expanded : ""}`}
                         >
-                            {description}
+                            {cleanedDescription}
                         </p>
 
                         {(overflowing || expanded) && (

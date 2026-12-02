@@ -5,10 +5,14 @@ import Footer from "../components/Footer";
 import Seo from "../components/Seo";
 import NotFound from "./Error";
 import { isSupportedLang, DEFAULT_LANG } from "../utils/lang";
-import { districtKeyFromSlug, getDistrictPage } from "../utils/districtPages";
+import { districtKeyFromSlug, getDistrictPage, districtBasePath } from "../utils/districtPages";
+import { districtLabel } from "../utils/districts";
+import { buildCollectionPageJsonLd, buildBreadcrumbJsonLd } from "../utils/structuredData";
+import { useTranslation } from "react-i18next";
 import s from "./DistrictListings.module.css";
 
 const DistrictListings = ({ kind }) => {
+    const { t } = useTranslation();
     const { lang: rawLang, district } = useParams();
     const lang = isSupportedLang(rawLang) ? rawLang : DEFAULT_LANG;
 
@@ -17,9 +21,30 @@ const DistrictListings = ({ kind }) => {
 
     if (!page) return <NotFound />;
 
+    const basePath = districtBasePath(kind, key);
+
     return (
         <>
-            <Seo title={page.title} description={page.description} />
+            <Seo
+                title={page.title}
+                description={page.description}
+                jsonLd={[
+                    buildCollectionPageJsonLd({
+                        name: page.title,
+                        description: page.description,
+                        url: `https://urbankey.uz/${lang}${basePath}`,
+                        lang,
+                    }),
+                    buildBreadcrumbJsonLd(
+                        [
+                            { name: "UrbanKey", path: "/" },
+                            { name: t("properties"), path: "/Properties" },
+                            { name: districtLabel(key, lang), path: basePath },
+                        ],
+                        lang
+                    ),
+                ]}
+            />
 
             <header className={s.header}>
                 <h1>{page.h1}</h1>

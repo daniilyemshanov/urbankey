@@ -821,7 +821,9 @@
         "description": "Read reviews from our clients and discover why they choose UrbanKey for buying and renting real estate.",
         "stats": {
             "title": "Excellent Rating",
-            "reviews": "reviews"
+            "reviews": "reviews",
+            "emptyTitle": "No reviews yet",
+            "emptySubtitle": "Be the first to share your experience working with UrbanKey"
         },
         "filters": {
             "all": "All"
@@ -1132,7 +1134,7 @@
     },
     "photo": "Photo",
     "aiSearchBar": {
-        "placeholder": "Describe what you're looking for: \"2-bedroom under $60k in Yunusabad\"",
+        "placeholder": "E.g. 2-bed under $60k in Yunusabad",
         "button": "Search"
     },
     "partnersEyebrow": "TRUSTED PARTNERS",

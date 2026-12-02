@@ -36,7 +36,7 @@ const World = () => {
                     }}
 
                     viewport={{
-                        once: false,
+                        once: true,
                         amount: 0.2
                     }}
                 >
@@ -75,7 +75,7 @@ const World = () => {
                         }}
 
                         viewport={{
-                            once: false,
+                            once: true,
                             amount: 0.2
                         }}
                     >

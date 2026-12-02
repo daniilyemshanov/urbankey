@@ -23,7 +23,8 @@ import "swiper/css/pagination";
 import { useState } from "react";
 
 import GalleryModal from "./GalleryModal";
-import { hasValue } from "../utils/hasValue"
+import { hasValue } from "../utils/hasValue";
+import { cleanListingDescription } from "../utils/listingText";
 
 
 const CommercialProperty = ({ data }) => {
@@ -208,7 +209,7 @@ const CommercialProperty = ({ data }) => {
 
 
                         {hasValue(data.floor) && (
-<h2>
+<span className={s.badgeChip}>
 
                             {data.floor || "—"}
 
@@ -216,17 +217,17 @@ const CommercialProperty = ({ data }) => {
 
                             {t("floor")}
 
-                        </h2>
+                        </span>
 )}
 
 
 
                         {hasValue(text("class")) && (
-<h2>
+<span className={s.badgeChip}>
 
                             {text("class")}
 
-                        </h2>
+                        </span>
 )}
 
 
@@ -390,6 +391,10 @@ const CommercialProperty = ({ data }) => {
                     y: 0
                 }}
 
+                viewport={{
+                    once: true
+                }}
+
             >
 
 
@@ -402,7 +407,7 @@ const CommercialProperty = ({ data }) => {
 
                 <p>
 
-                    {text("description")}
+                    {cleanListingDescription(text("description"))}
 
                 </p>
 

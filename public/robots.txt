@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Allow: /sitemap.xml
+Allow: /llms.txt
 Disallow: /api/
 Disallow: /admin
 Disallow: /login
@@ -16,22 +17,33 @@ Disallow: /commercial/edit/
 
 Sitemap: https://urbankey.uz/sitemap.xml
 
-# Allow ChatGPT Search discovery; OAI-SearchBot is separate from training crawlers.
+# Allow AI search and LLM crawlers (GPTBot, ChatGPT Search, Perplexity, Claude, Google AI)
+User-agent: GPTBot
+Allow: /
+Disallow: /api/
+Disallow: /admin
+
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /api/
 Disallow: /admin
-Disallow: /login
-Disallow: /register
-Disallow: /reset-password
-Disallow: /forgot-password
-Disallow: /profile
-Disallow: /favorites
-Disallow: /user/
-Disallow: /add-property
-Disallow: /my-listings
-Disallow: /commercial/edit/
 
-# Opt out of GPTBot training crawls without opting out of ChatGPT Search.
-User-agent: GPTBot
-Disallow: /
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /api/
+Disallow: /admin
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /api/
+Disallow: /admin
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /api/
+Disallow: /admin
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /api/
+Disallow: /admin

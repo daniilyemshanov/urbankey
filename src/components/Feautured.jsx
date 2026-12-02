@@ -17,6 +17,7 @@ import { localizedPath } from '../utils/lang';
 import { useCurrency } from '../context/CurrencyContext';
 import { formatPriceIn } from '../utils/currency';
 import ListingCard from './ListingCard';
+import { cleanListingDescription } from '../utils/listingText';
 
 const BedIcon = () => (
     <svg width="15" height="15" viewBox="0 0 20 17" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -151,7 +152,7 @@ const Feautured = ({ excludeId } = {}) => {
                                     }}
                                     title={title}
                                     meta={meta}
-                                    description={item.description?.[i18n.language]}
+                                    description={cleanListingDescription(item.description?.[i18n.language] || item.description?.ru)}
                                     price={formatPriceIn(item.price, currency, rate)}
                                     detailsLink={localizedPath(`/property/${item.id}`, i18n.language)}
                                     detailsLabel={t("viewProperty")}

@@ -48,7 +48,7 @@ const Realtor = () => {
                 initial={{ opacity: 0, y: 40 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8 }}
-                viewport={{ amount: 0.2 }}
+                viewport={{ once: true, amount: 0.2 }}
             >
                 <img src="/Abstract Design.svg" alt="" className={s.logo} />
 
@@ -95,8 +95,8 @@ const Realtor = () => {
                                     </div>
 
                                     <div className={s.info}>
-                                        <h2>{t(`${base}.name`)}</h2>
-                                        <h3>{t(`${base}.role`)}</h3>
+                                        <h3>{t(`${base}.name`)}</h3>
+                                        <p className={s.roleSubtitle}>{t(`${base}.role`)}</p>
 
                                         <p className={s.about}>{t(`realtor.about.${member.type}`)}</p>
 

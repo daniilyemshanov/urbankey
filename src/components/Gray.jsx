@@ -17,7 +17,7 @@ const Gray = () => {
     const rateNote = getRateNoteParams({ rate, date: rateDate })
 
     return (
-        <motion.footer
+        <motion.div
             className={s.gray}
 
             initial={{
@@ -31,11 +31,11 @@ const Gray = () => {
             }}
 
             transition={{
-                duration: 0.8
+                duration: 0.6
             }}
 
             viewport={{
-                once: false,
+                once: true,
                 amount: 0.2
             }}
         >
@@ -57,11 +57,11 @@ const Gray = () => {
 
                     transition={{
                         delay: 0.2,
-                        duration: 0.7
+                        duration: 0.6
                     }}
 
                     viewport={{
-                        once: false
+                        once: true
                     }}
                 >
 
@@ -74,23 +74,14 @@ const Gray = () => {
                         {t("rights")}
                     </motion.p>
 
-                    <motion.p
-                        className={s.legalLink}
-                        whileHover={{
-                            y: -2
-                        }}
-                    >
-                        {t("terms")}
-                    </motion.p>
-
                 </motion.div>
 
                 <motion.div
                     className={s.links}
                     initial={{ opacity: 0, x: 40 }}
                     whileInView={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.3, duration: 0.7 }}
-                    viewport={{ once: false }}
+                    transition={{ delay: 0.2, duration: 0.6 }}
+                    viewport={{ once: true }}
                 >
                     <motion.a
                         href="https://www.instagram.com/urban_keyuz/"
@@ -141,7 +132,7 @@ const Gray = () => {
                 <p className={s.rateNote}>{t("exchangeRateNote", rateNote)}</p>
             )}
 
-        </motion.footer>
+        </motion.div>
     )
 }
 

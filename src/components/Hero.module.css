@@ -67,9 +67,15 @@
     max-width: 580px;
 }
 
+.aiSearchBarWrap {
+    width: 100%;
+    max-width: 600px;
+}
+
 .aiSearchBar {
     margin-top: 30px;
     margin-left: 20px;
+    max-width: 580px;
 }
 
 .btns {
@@ -187,6 +193,8 @@
     }
 
     .text {
+        width: 100%;
+        max-width: 720px;
         align-items: center;
         display: flex;
         flex-direction: column;
@@ -196,8 +204,14 @@
         margin-left: 0;
     }
 
+    .aiSearchBarWrap {
+        max-width: 640px;
+        padding: 0 8px;
+    }
+
     .aiSearchBar {
         margin-left: 0;
+        max-width: 100%;
     }
 
     .btns {

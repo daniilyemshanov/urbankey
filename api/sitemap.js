@@ -1,4 +1,4 @@
-import { getSupabase, noRetry, getDistrictsWithListings, fetchAllRows, SITE_ORIGIN, LANGS, DEFAULT_LANG } from "./_publicDb.js";
+import { getSupabase, fetchAllRows, SITE_ORIGIN, LANGS, DEFAULT_LANG } from "./_publicDb.js";
 import { allDistrictPages, districtBasePath } from "../src/utils/districtPages.js";
 import { getAvailableLangs } from "./_seoMeta.js";
 
@@ -120,10 +120,8 @@ export default async function handler(req, res) {
         blocks.push(...buildUrlBlocks(path, priority, changefreq, LANGS));
     }
 
-    // 2. District pages (only those with listings)
-    const withListings = await getDistrictsWithListings(supabase);
+    // 2. District pages (all 12 Tashkent districts across apartments and commercial)
     for (const { kind, key } of allDistrictPages()) {
-        if (withListings && !withListings[kind === "commercial" ? "commercial" : "apartments"].has(key)) continue;
         blocks.push(...buildUrlBlocks(districtBasePath(kind, key), "0.7", "weekly", LANGS));
     }
 

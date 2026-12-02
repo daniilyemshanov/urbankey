@@ -4,7 +4,6 @@ import {
     propertyExists,
     commercialExists,
     getListingMeta,
-    getDistrictsWithListings,
     LANGS,
     DEFAULT_LANG,
 } from "./_publicDb.js";
@@ -61,7 +60,6 @@ export default async function handler(req, res) {
     let checkState = "ok";
     let listingMeta = null;
     let rate = null;
-    let emptyDistrict = false;
     let pageHead = null;
 
     if (kind === "property" || kind === "commercial") {
@@ -130,14 +128,6 @@ export default async function handler(req, res) {
         if (DISTRICT_PAGE_KINDS.includes(dtype) && key) {
             pageHead = buildDistrictHead({ kind: dtype, key, lang });
             status = pageHead ? 200 : 404;
-
-            if (status === 200) {
-                const supabase = getSupabase({ timeoutMs: 3000 });
-                const found = supabase ? await getDistrictsWithListings(supabase) : null;
-                if (found && !found[dtype === "commercial" ? "commercial" : "apartments"].has(key)) {
-                    emptyDistrict = true;
-                }
-            }
         }
     }
 
@@ -192,10 +182,6 @@ export default async function handler(req, res) {
         res.setHeader("Cache-Control", "public, max-age=0, must-revalidate");
     } else {
         res.setHeader("Cache-Control", "public, s-maxage=60");
-    }
-
-    if (emptyDistrict) {
-        res.setHeader("X-Robots-Tag", "noindex, follow");
     }
 
     if (status === 404) {

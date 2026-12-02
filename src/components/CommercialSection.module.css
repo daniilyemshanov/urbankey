@@ -18,7 +18,7 @@
 }
 
 .slider {
-    padding: 10px 0 40px;
+    padding: 10px 56px 40px;
 }
 
 :global(.swiper-wrapper) {
@@ -334,11 +334,11 @@
 }
 
 :global(.swiper-button-next) {
-    right: 15px;
+    right: 4px;
 }
 
 :global(.swiper-button-prev) {
-    left: 15px;
+    left: 4px;
 }
 
 @media(max-width:768px) {
@@ -353,6 +353,11 @@
 
     .slider {
         padding: 10px 0 30px;
+    }
+
+    :global(.swiper-button-next),
+    :global(.swiper-button-prev) {
+        display: none;
     }
 
     .imageBox,

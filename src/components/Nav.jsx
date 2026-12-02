@@ -122,15 +122,25 @@ const Nav = () => {
                     to={localizedPath("/", i18n.language)}
                     onClick={handleHomeClick}
                 >
-                    <img
-                        className={s.logo}
-                        src="/logo-nav-160.webp"
-                        srcSet="/logo-nav-160.webp 160w, /logo-nav-320.webp 320w"
-                        sizes="(max-width: 700px) 45px, (max-width: 1100px) 100px, 150px"
-                        width={450}
-                        height={215}
-                        alt="UrbanKey"
-                    />
+                    {i18n.language === "ru" ? (
+                        <img
+                            className={s.logo}
+                            src="/logo-nav-160.webp"
+                            srcSet="/logo-nav-160.webp 160w, /logo-nav-320.webp 320w"
+                            sizes="(max-width: 700px) 45px, (max-width: 1100px) 100px, 150px"
+                            width={450}
+                            height={215}
+                            alt="UrbanKey"
+                        />
+                    ) : (
+                        <img
+                            className={`${s.logo} ${s.logoCompact}`}
+                            src="/image (18).webp"
+                            width={1600}
+                            height={268}
+                            alt="UrbanKey"
+                        />
+                    )}
                 </NavLink>
 
                 <div className={s.links}>

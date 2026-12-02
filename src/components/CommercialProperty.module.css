@@ -73,7 +73,8 @@
     flex-wrap: wrap;
 }
 
-.rooms h2 {
+.rooms h2,
+.rooms .badgeChip {
     padding: 8px 16px;
     border-radius: 8px;
     background: rgba(214, 168, 58, .1);

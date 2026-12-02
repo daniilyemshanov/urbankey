@@ -103,7 +103,7 @@ const Navigating = () => {
                             ease: [0.22, 1, 0.36, 1]
                         }}
 
-                        viewport={{ amount: 0.2 }}
+                        viewport={{ amount: 0.2, once: true }}
 
                         whileHover={{
                             y: -12,
@@ -114,7 +114,7 @@ const Navigating = () => {
                         <p className={s.stepNum}>{item.step}</p>
 
                         <div className={s.info}>
-                            <h2>{item.title}</h2>
+                            <h3>{item.title}</h3>
                             <p>{item.description}</p>
                         </div>
 

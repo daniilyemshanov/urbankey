@@ -80,6 +80,57 @@ body {
     object-fit: contain;
 }
 
+.logoCompact {
+    width: 170px;
+    height: 44px;
+    object-fit: contain;
+}
+
+:global(body.whiteMode) .nav {
+    background: rgba(255, 255, 255, .92);
+    border-bottom: 1px solid rgba(20, 20, 20, .1);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .08);
+}
+
+:global(body.whiteMode) .link {
+    color: #141414;
+}
+
+:global(body.whiteMode) .link:hover {
+    color: #9e7312;
+    background: rgba(214, 168, 58, .12);
+}
+
+:global(body.whiteMode) .activeLink {
+    color: #9e7312;
+    background: rgba(214, 168, 58, .14);
+}
+
+:global(body.whiteMode) .iconBtn {
+    background: #ffffff;
+    border-color: rgba(20, 20, 20, .16);
+    color: #141414;
+}
+
+:global(body.whiteMode) .languageMenu {
+    background: #ffffff;
+    border-color: rgba(20, 20, 20, .15);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, .14);
+}
+
+:global(body.whiteMode) .languageMenu button {
+    color: #141414;
+}
+
+:global(body.whiteMode) .languageMenu button:hover {
+    background: rgba(214, 168, 58, .14);
+}
+
+:global(body.whiteMode) .langActive {
+    color: #9e7312 !important;
+    background: rgba(214, 168, 58, .16);
+}
+
 
 .links {
     display: flex;
@@ -450,8 +501,7 @@ body {
         gap: 4px;
     }
 
-    .langCode,
-    .currencyCode {
+    .langCode {
         display: none;
     }
 

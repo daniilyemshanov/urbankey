@@ -93,7 +93,7 @@ const Team = () => {
                             ease: [0.22, 1, 0.36, 1]
                         }}
 
-                        viewport={{ amount: 0.2 }}
+                        viewport={{ once: true, amount: 0.2 }}
 
                         whileHover={{
                             y: -12,
@@ -103,9 +103,9 @@ const Team = () => {
 
                         <img src={item.image} alt={item.name} />
 
-                        <h2>{item.name}</h2>
+                        <h3>{item.name}</h3>
 
-                        <h3>{item.work}</h3>
+                        <p className={s.roleText}>{item.work}</p>
 
                         <p>{item.info}</p>
 
@@ -114,7 +114,6 @@ const Team = () => {
                 ))}
 
             </div>
-sadsdfasfasfasfasfasf
         </section>
     )
 }

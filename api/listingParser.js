@@ -1,6 +1,7 @@
 import { runListingAiChain, configuredProviders } from "./aiProviders.js";
 import { ErrorClass, logEvent } from "./_aiLog.js";
 import { applyDistrictRules, districtPromptAddendum } from "./_districtRules.js";
+import { cleanListingDescription } from "../src/utils/listingText.js";
 import {
     NB, NA,
     detectType,
@@ -706,8 +707,9 @@ export function buildParsedFromAi(validated, regex, sourceText) {
         return text;
     };
 
-    const description_en = descProblems.length ? "" : cleanLang(validated.description_en, "en", description_ru);
-    const description_uz = descProblems.length ? "" : cleanLang(validated.description_uz, "uz", description_ru);
+    const description_en = descProblems.length ? "" : cleanListingDescription(cleanLang(validated.description_en, "en", description_ru));
+    const description_uz = descProblems.length ? "" : cleanListingDescription(cleanLang(validated.description_uz, "uz", description_ru));
+    description_ru = cleanListingDescription(description_ru);
     const title_en = titleRuOk ? cleanLang(validated.title_en, "en", title_ru) : "";
     const title_uz = titleRuOk ? cleanLang(validated.title_uz, "uz", title_ru) : "";
 

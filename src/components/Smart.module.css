@@ -73,7 +73,7 @@
 
         background:
             linear-gradient(var(--card), var(--card)),
-            url("/Abstract Design.png");
+            url("/Abstract Design.svg");
 
         background-size: cover;
         background-position: center;
@@ -272,7 +272,7 @@
                     transform .35s;
             }
 
-            h2 {
+            h2, h3 {
 
                 flex: 1;
 
@@ -302,7 +302,7 @@
                         rotate(6deg) scale(1.08);
                 }
 
-                h2 {
+                h2, h3 {
 
                     color: var(--violet);
                 }

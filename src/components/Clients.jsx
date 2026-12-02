@@ -202,6 +202,7 @@ const Clients = () => {
                                 }}
 
                                 viewport={{
+                                    once: true,
                                     amount: 0.2
                                 }}
 
@@ -217,7 +218,7 @@ const Clients = () => {
 
                                     <div>
                                         <span>{card.year}</span>
-                                        <h2>{card.title}</h2>
+                                        <h3>{card.title}</h3>
                                     </div>
 
                                     <motion.a
