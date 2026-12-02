@@ -3,7 +3,7 @@
     width: 100%;
     margin: 80px auto;
     padding: 0 24px;
-    color: white;
+    color: var(--white);
 }
 
 .all {
@@ -87,6 +87,7 @@
     border-radius: 8px;
     background: rgba(214, 168, 58, .1);
     border: 1px solid rgba(214, 168, 58, .3);
+    color: var(--white);
     font-size: 13.5px;
     font-weight: 500;
 }
@@ -104,10 +105,10 @@
 }
 
 .card {
-    background: #181818;
+    background: var(--black);
     border-radius: 14px;
     padding: 22px;
-    border: 1px solid rgba(255, 255, 255, .08);
+    border: 1px solid var(--border);
 }
 
 .card h4 {
