@@ -14,6 +14,7 @@ import {
 } from "./_listingDb.js";
 
 import { notifyListing } from "./_indexNow.js";
+import { secretsMatch, isAuthorized } from "./_auth.js";
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 
@@ -211,11 +212,13 @@ export default async function handler(req, res) {
 
     const secret = process.env.FINALIZE_SECRET;
 
-    if (secret) {
-        const provided = req.query?.secret || req.headers["x-finalize-secret"];
-        if (provided !== secret) {
-            return res.status(401).json({ error: "Invalid secret" });
-        }
+    if (!secret) {
+        return res.status(503).json({ error: "Endpoint is not configured" });
+    }
+
+    const provided = req.headers["x-finalize-secret"] || req.query?.secret;
+    if (!isAuthorized(req, secret) && !secretsMatch(provided, secret)) {
+        return res.status(401).json({ error: "Invalid secret" });
     }
 
     try {

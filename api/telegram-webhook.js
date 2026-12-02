@@ -22,6 +22,7 @@ import {
 
 
 import { notifyListing } from "./_indexNow.js";
+import { secretsMatch } from "./_auth.js";
 const BOT_TOKEN = process.env.PARSER_BOT_TOKEN;
 const WEBHOOK_SECRET = process.env.TELEGRAM_WEBHOOK_SECRET;
 
@@ -427,11 +428,13 @@ export default async function handler(req, res) {
         return res.status(405).json({ error: "Method not allowed" });
     }
 
-    if (WEBHOOK_SECRET) {
-        const provided = req.headers["x-telegram-bot-api-secret-token"];
-        if (provided !== WEBHOOK_SECRET) {
-            return res.status(401).json({ error: "Invalid secret token" });
-        }
+    if (!WEBHOOK_SECRET) {
+        return res.status(503).json({ error: "Webhook secret is not configured" });
+    }
+
+    const provided = req.headers["x-telegram-bot-api-secret-token"];
+    if (!secretsMatch(provided, WEBHOOK_SECRET)) {
+        return res.status(401).json({ error: "Invalid secret token" });
     }
 
     const update = req.body || {};

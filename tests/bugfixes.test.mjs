@@ -1,12 +1,13 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { cleanListingDescription, formatNumericRooms, buildTelegramPropertyHref, handleMobileCardClick } from "../src/utils/listingText.js";
+import { cleanListingDescription, formatNumericRooms, buildTelegramPropertyHref, handleMobileCardClick, sanitizePostgrestSearch } from "../src/utils/listingText.js";
 import { buildOrganizationJsonLd, buildFaqJsonLd } from "../src/utils/structuredData.js";
 import { YM_ID, trackGenerateLead } from "../src/analytics.js";
 import { LEGAL_TEXTS } from "../src/legal/legalTexts.js";
 import { classifyLead, CRM_DIRECTIONS } from "../api/_leadRouting.js";
 import sitemapHandler from "../api/sitemap.js";
+import { secretsMatch } from "../api/_auth.js";
 
 test("cleanListingDescription убирает шаблонные хвосты Telegram/ИИ и лишние точки", () => {
     assert.equal(
@@ -185,4 +186,17 @@ test("handleMobileCardClick открывает карточку только н�
     } finally {
         globalThis.window = prevWin;
     }
+});
+
+test("sanitizePostgrestSearch удаляет управляющие символы PostgREST и SQL-инъекций", () => {
+    assert.equal(sanitizePostgrestSearch("'; DROP TABLE profiles; --"), "DROP TABLE profiles --");
+    assert.equal(sanitizePostgrestSearch("Иван,role.eq.admin)"), "Иван role eq admin");
+    assert.equal(sanitizePostgrestSearch("  Азиз_100%  "), "Азиз 100");
+});
+
+test("secretsMatch использует безопасное сравнение секретов", () => {
+    assert.equal(secretsMatch("abc-123", "abc-123"), true);
+    assert.equal(secretsMatch("abc-123", "abc-124"), false);
+    assert.equal(secretsMatch("", "abc-123"), false);
+    assert.equal(secretsMatch(undefined, "abc-123"), false);
 });

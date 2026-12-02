@@ -51,3 +51,11 @@ export function handleMobileCardClick(event, navigate, to, onBeforeNavigate) {
     if (typeof onBeforeNavigate === "function") onBeforeNavigate();
     navigate(to);
 }
+
+export function sanitizePostgrestSearch(raw) {
+    return String(raw ?? "")
+        .replace(/[,.()\\*%_'";]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim()
+        .slice(0, 80);
+}

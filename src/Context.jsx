@@ -3,6 +3,7 @@ import { createContext, useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "react-toastify";
 import { useTranslation } from "react-i18next";
 import { parsePrice } from "./utils/currency";
+import { sanitizePostgrestSearch } from "./utils/listingText";
 
 export const MyContext = createContext();
 
@@ -2654,9 +2655,12 @@ export const MyProvider = ({ children }) => {
             .limit(50);
 
         if (query?.trim()) {
-            request = request.or(
-                `name.ilike.%${query}%,surname.ilike.%${query}%`
-            );
+            const safeQuery = sanitizePostgrestSearch(query);
+            if (safeQuery) {
+                request = request.or(
+                    `name.ilike.%${safeQuery}%,surname.ilike.%${safeQuery}%`
+                );
+            }
         }
 
         const { data, error } = await request;
