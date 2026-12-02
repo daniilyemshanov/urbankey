@@ -5,7 +5,7 @@
 export const LEGAL_INFO = {
     brand: "UrbanKey",
     companyName: '"URBAN KEY" MAS\'ULIYATI CHEKLANGAN JAMIYAT',
-    inn: "",
+    inn: "313492386",
     address: "Ташкент, Республика Узбекистан",
     email: "v.emshanov95@gmail.com",
     phone: "+998 78 707 04 47",
