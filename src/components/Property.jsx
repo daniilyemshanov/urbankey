@@ -15,13 +15,15 @@ import "swiper/css/navigation"
 import "swiper/css/pagination"
 
 import { useState } from "react"
+import { Send } from "lucide-react"
 
 
 
 
 
 import GalleryModal from "./GalleryModal"
-import { cleanListingDescription } from "../utils/listingText"
+import { cleanListingDescription, formatNumericRooms, buildTelegramPropertyHref } from "../utils/listingText"
+import { trackClickTelegram } from "../analytics"
 
 const Property = ({ data }) => {
 
@@ -56,6 +58,12 @@ const Property = ({ data }) => {
     if (!data) return null;
 
     const images = data.images || [];
+    const roomsDisplay = formatNumericRooms(roomsLabel(data.bedrooms, i18n.language), i18n.language);
+    const tgHref = buildTelegramPropertyHref({
+        prefix: t("telegramPropertyPrefill"),
+        title: data.title?.[i18n.language] || data.title?.ru || "",
+        pageUrl: typeof window !== "undefined" ? window.location.href : "",
+    });
 
     return (
 
@@ -131,27 +139,7 @@ const Property = ({ data }) => {
 
 
 
-                <motion.div
-
-                    className={s.texts}
-
-
-                    initial={{
-                        opacity: 0
-                    }}
-
-
-                    animate={{
-                        opacity: 1
-                    }}
-
-
-                    transition={{
-                        duration: 1
-                    }}
-
-
-                >
+                <div className={s.texts}>
 
 
 
@@ -169,9 +157,9 @@ const Property = ({ data }) => {
                     <div className={s.rooms}>
 
 
-                        {hasValue(roomsLabel(data.bedrooms, i18n.language)) && (
+                        {hasValue(roomsDisplay) && (
                             <span className={s.badgeChip}>
-                                {roomsLabel(data.bedrooms, i18n.language)}
+                                {roomsDisplay}
                             </span>
                         )}
 
@@ -207,7 +195,7 @@ const Property = ({ data }) => {
                         <div className={s.cards}>
 
 
-                            {hasValue(roomsLabel(data.bedrooms, i18n.language)) && (
+                            {hasValue(roomsDisplay) && (
 <div className={s.card}>
 
 
@@ -218,7 +206,7 @@ const Property = ({ data }) => {
 
                                 <h3>
 
-                                    {roomsLabel(data.bedrooms, i18n.language)}
+                                    {roomsDisplay}
 
                                 </h3>
 
@@ -300,11 +288,20 @@ const Property = ({ data }) => {
 
                     </div>
 
+                    <div className={s.ctaRow}>
+                        <a
+                            href={tgHref}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={s.telegramCta}
+                            onClick={() => trackClickTelegram()}
+                        >
+                            <Send size={16} />
+                            <span>{t("telegramPropertyCta")}</span>
+                        </a>
+                    </div>
 
-
-
-
-                </motion.div>
+                </div>
 
 
 
@@ -320,34 +317,7 @@ const Property = ({ data }) => {
 
 
 
-            <motion.div
-
-                className={s.text}
-
-
-                initial={{
-                    opacity: 0,
-                    y: 50
-                }}
-
-
-                whileInView={{
-                    opacity: 1,
-                    y: 0
-                }}
-
-
-                transition={{
-                    duration: 1
-                }}
-
-
-                viewport={{
-                    once: true
-                }}
-
-
-            >
+            <div className={s.text}>
 
 
 
@@ -369,7 +339,7 @@ const Property = ({ data }) => {
 
 
 
-            </motion.div>
+            </div>
 
 
 

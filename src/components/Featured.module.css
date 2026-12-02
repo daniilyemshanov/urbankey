@@ -351,9 +351,29 @@
     transform: translateY(-1px);
 }
 
+@media (max-width: 1600px) and (min-width: 993px) {
+    .cards {
+        padding: 0 112px 0 60px;
+    }
+
+    :global(.swiper-button-next) {
+        right: 64px;
+    }
+}
+
 @media (max-width: 992px) {
     .cards {
         padding: 0 40px;
+    }
+}
+
+@media (max-width: 992px) and (min-width: 641px) {
+    .cards {
+        padding: 0 104px 0 44px;
+    }
+
+    :global(.swiper-button-next) {
+        right: 58px;
     }
 }
 

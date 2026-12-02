@@ -18,3 +18,23 @@ export function cleanListingDescription(text) {
 
     return out;
 }
+
+export function formatNumericRooms(raw, lang = "ru") {
+    const val = String(raw ?? "").trim();
+    if (!val) return "";
+    if (!/^\d+$/.test(val)) return val;
+    const n = Number(val);
+    if (lang === "en") return `${n} ${n === 1 ? "room" : "rooms"}`;
+    if (lang === "uz") return `${n} xona`;
+    const mod10 = n % 10;
+    const mod100 = n % 100;
+    if (mod10 === 1 && mod100 !== 11) return `${n} комната`;
+    if (mod10 >= 2 && mod10 <= 4 && !(mod100 >= 12 && mod100 <= 14)) return `${n} комнаты`;
+    return `${n} комнат`;
+}
+
+export function buildTelegramPropertyHref({ prefix, title = "", pageUrl = "" }) {
+    const parts = [prefix, title && title !== "—" ? title : ""].filter(Boolean).join(" ");
+    const fullText = pageUrl ? `${parts}\n${pageUrl}` : parts;
+    return `https://t.me/VladislavBroker?text=${encodeURIComponent(fullText)}`;
+}

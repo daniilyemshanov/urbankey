@@ -21,10 +21,12 @@ import "swiper/css/navigation";
 import "swiper/css/pagination";
 
 import { useState } from "react";
+import { Send } from "lucide-react";
 
 import GalleryModal from "./GalleryModal";
 import { hasValue } from "../utils/hasValue";
-import { cleanListingDescription } from "../utils/listingText";
+import { cleanListingDescription, buildTelegramPropertyHref } from "../utils/listingText";
+import { trackClickTelegram } from "../analytics";
 
 
 const CommercialProperty = ({ data }) => {
@@ -62,6 +64,12 @@ const CommercialProperty = ({ data }) => {
         );
 
     };
+
+    const tgHref = buildTelegramPropertyHref({
+        prefix: t("telegramPropertyPrefill"),
+        title: text("title"),
+        pageUrl: typeof window !== "undefined" ? window.location.href : "",
+    });
 
 
 
@@ -183,17 +191,7 @@ const CommercialProperty = ({ data }) => {
 
 
 
-                <motion.div
-                    className={s.texts}
-
-                    initial={{
-                        opacity: 0
-                    }}
-
-                    animate={{
-                        opacity: 1
-                    }}
-                >
+                <div className={s.texts}>
 
 
 
@@ -360,10 +358,20 @@ const CommercialProperty = ({ data }) => {
 
                     </div>
 
+                    <div className={s.ctaRow}>
+                        <a
+                            href={tgHref}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={s.telegramCta}
+                            onClick={() => trackClickTelegram()}
+                        >
+                            <Send size={16} />
+                            <span>{t("telegramPropertyCta")}</span>
+                        </a>
+                    </div>
 
-
-
-                </motion.div>
+                </div>
 
 
 
@@ -377,25 +385,7 @@ const CommercialProperty = ({ data }) => {
 
 
 
-            <motion.div
-
-                className={s.text}
-
-                initial={{
-                    opacity: 0,
-                    y: 50
-                }}
-
-                whileInView={{
-                    opacity: 1,
-                    y: 0
-                }}
-
-                viewport={{
-                    once: true
-                }}
-
-            >
+            <div className={s.text}>
 
 
 
@@ -414,7 +404,7 @@ const CommercialProperty = ({ data }) => {
 
 
 
-            </motion.div>
+            </div>
 
 
 

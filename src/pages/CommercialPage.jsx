@@ -144,7 +144,11 @@ const CommercialPage = () => {
             <CommercialProperty data={commercialPage} />
             <CommercialAmenities data={commercialPage} />
             <Feautured data={commercialPage} commercial={true} />
-            <Connect />
+            <Connect
+                variant="commercial"
+                propertyId={commercialPage?.commercial_id || commercialPage?.id || id || null}
+                propertyTitle={seoTitle || ""}
+            />
             <Footer />
         </>
     );

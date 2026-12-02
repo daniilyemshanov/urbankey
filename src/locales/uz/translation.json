@@ -1255,5 +1255,7 @@
     "rentCommercial": "Tijorat ijarasi",
     "buyCommercial": "Tijorat sotib olish",
     "sellCommercial": "Tijorat mulkdori",
-    "leadPopupSubTypeLabel": "Yo‘nalishni aniqlashtiring"
+    "leadPopupSubTypeLabel": "Yo‘nalishni aniqlashtiring",
+    "telegramPropertyCta": "Telegramda ushbu obyekt haqida yozish",
+    "telegramPropertyPrefill": "Assalomu alaykum! Ushbu obyekt qiziqtirmoqda:"
 }

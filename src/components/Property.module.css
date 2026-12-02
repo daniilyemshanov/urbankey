@@ -128,6 +128,35 @@
     }
 }
 
+.ctaRow {
+    margin-top: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.telegramCta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 22px;
+    border-radius: 12px;
+    background: rgba(214, 168, 58, 0.14);
+    border: 1px solid rgba(214, 168, 58, 0.45);
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background .2s ease, transform .2s ease, border-color .2s ease;
+}
+
+.telegramCta:hover {
+    background: var(--violet);
+    border-color: var(--violet);
+    color: #111;
+    transform: translateY(-1px);
+}
+
 .swiperWrapper {
     position: relative;
 }

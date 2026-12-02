@@ -13,12 +13,18 @@
 const BINOTEL_API_BASE = "https://api.binotel.com/api/4.0";
 const BINOTEL_TIMEOUT_MS = 8000;
 
-export const isBinotelConfigured = () =>
-    Boolean(process.env.BINOTEL_API_KEY && process.env.BINOTEL_API_SECRET);
+const getBinotelCredentials = () => ({
+    key: process.env.BINOTEL_API_KEY || process.env.BINOTEL_KEY || "",
+    secret: process.env.BINOTEL_API_SECRET || process.env.BINOTEL_SECRET || "",
+});
+
+export const isBinotelConfigured = () => {
+    const { key, secret } = getBinotelCredentials();
+    return Boolean(key && secret);
+};
 
 const callBinotel = async (endpoint, payload = {}, fetchImpl = fetch) => {
-    const key = process.env.BINOTEL_API_KEY;
-    const secret = process.env.BINOTEL_API_SECRET;
+    const { key, secret } = getBinotelCredentials();
 
     if (!key || !secret) {
         return { ok: false, skipped: true, error: "BINOTEL_API_KEY/SECRET not configured" };

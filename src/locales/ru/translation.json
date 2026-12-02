@@ -1181,5 +1181,7 @@
     "rentCommercial": "Аренда коммерции",
     "buyCommercial": "Покупка коммерции",
     "sellCommercial": "Собственник коммерции",
-    "leadPopupSubTypeLabel": "Уточните категорию"
+    "leadPopupSubTypeLabel": "Уточните категорию",
+    "telegramPropertyCta": "Написать в Telegram об этом объекте",
+    "telegramPropertyPrefill": "Здравствуйте! Интересует объект:"
 }

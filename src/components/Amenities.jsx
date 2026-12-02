@@ -79,7 +79,11 @@ const Amenities = ({ data }) => {
 
 
 
-            <Connect />
+            <Connect
+                variant="residential"
+                propertyId={data?.card_id || data?.id || null}
+                propertyTitle={data?.title?.[i18n.language] || data?.title?.ru || ""}
+            />
 
 
         </section>

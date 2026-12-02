@@ -156,6 +156,48 @@ test("syncLeadToBinotel uses confirmed customers/search and customers/create wit
     }
 });
 
+test("syncLeadToBinotel also accepts BINOTEL_KEY / BINOTEL_SECRET aliases", async () => {
+    const prevApiKey = process.env.BINOTEL_API_KEY;
+    const prevApiSecret = process.env.BINOTEL_API_SECRET;
+    const prevKey = process.env.BINOTEL_KEY;
+    const prevSecret = process.env.BINOTEL_SECRET;
+
+    delete process.env.BINOTEL_API_KEY;
+    delete process.env.BINOTEL_API_SECRET;
+    process.env.BINOTEL_KEY = "alias_key";
+    process.env.BINOTEL_SECRET = "alias_secret";
+
+    const calls = [];
+    const mockFetch = async (url, init) => {
+        calls.push({ url, body: JSON.parse(init.body) });
+        if (url.endsWith("customers/search.json")) {
+            return new Response(JSON.stringify({ status: "success", customerData: [] }), { status: 200 });
+        }
+        return new Response(JSON.stringify({ status: "success", customerID: "9901" }), { status: 200 });
+    };
+
+    try {
+        const classified = classifyLead({
+            source: "Connect_one",
+            data: { firstname: "Тест", phone: "+998902224343", inquiry_key: "commercial_buy", property_category: "commercial" },
+        });
+        const result = await syncLeadToBinotel({ classified, manager: null, fetchImpl: mockFetch });
+        assert.equal(result.ok, true);
+        assert.equal(result.customerId, "9901");
+        assert.equal(calls[0].body.key, "alias_key");
+        assert.equal(calls[0].body.secret, "alias_secret");
+    } finally {
+        if (prevApiKey === undefined) delete process.env.BINOTEL_API_KEY;
+        else process.env.BINOTEL_API_KEY = prevApiKey;
+        if (prevApiSecret === undefined) delete process.env.BINOTEL_API_SECRET;
+        else process.env.BINOTEL_API_SECRET = prevApiSecret;
+        if (prevKey === undefined) delete process.env.BINOTEL_KEY;
+        else process.env.BINOTEL_KEY = prevKey;
+        if (prevSecret === undefined) delete process.env.BINOTEL_SECRET;
+        else process.env.BINOTEL_SECRET = prevSecret;
+    }
+});
+
 test("assignManager handles direction rule, round-robin RPC, and repeat inquiry continuity", async () => {
     const prevRR = process.env.BINOTEL_ROUND_ROBIN;
     const prevManagers = process.env.BINOTEL_MANAGERS_JSON;

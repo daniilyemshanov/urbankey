@@ -1181,5 +1181,7 @@
     "rentCommercial": "Commercial rent",
     "buyCommercial": "Commercial purchase",
     "sellCommercial": "Commercial owner",
-    "leadPopupSubTypeLabel": "Specify category"
+    "leadPopupSubTypeLabel": "Specify category",
+    "telegramPropertyCta": "Message on Telegram about this property",
+    "telegramPropertyPrefill": "Hello! I'm interested in this property:"
 }

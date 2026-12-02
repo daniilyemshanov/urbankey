@@ -10,10 +10,11 @@ import TurnstileWidget from "./TurnstileWidget"
 import { MyContext } from "../Context"
 import ConsentNote from "./ConsentNote";
 
-const Connect = () => {
+const Connect = ({ variant = "commercial", propertyId = null, propertyTitle = "" }) => {
 
     const { t } = useTranslation()
     const { profile } = useContext(MyContext)
+    const isResidential = variant === "residential";
 
     const {
         register,
@@ -36,7 +37,9 @@ const Connect = () => {
                 data: {
                     ...data,
                     inquiry_key: data.inquiry,
-                    property_category: "commercial",
+                    property_category: isResidential ? "apartment" : "commercial",
+                    ...(propertyId != null ? { property_id: propertyId } : {}),
+                    ...(propertyTitle ? { property_title: propertyTitle } : {}),
                 },
                 captchaToken,
                 honeypot: data.company,
@@ -63,8 +66,8 @@ const Connect = () => {
 
     const fadeUp = {
         hidden: {
-            opacity: 0,
-            y: 28
+            opacity: 1,
+            y: 0
         },
 
         visible: (custom) => ({
@@ -72,8 +75,8 @@ const Connect = () => {
             y: 0,
 
             transition: {
-                duration: 0.5,
-                delay: custom * 0.08,
+                duration: 0.4,
+                delay: custom * 0.04,
                 ease: [0.22, 1, 0.36, 1]
             }
         })
@@ -87,18 +90,13 @@ const Connect = () => {
                 className={s.text}
 
                 initial={{
-                    opacity: 0,
-                    y: 28
+                    opacity: 1,
+                    y: 0
                 }}
 
                 whileInView={{
                     opacity: 1,
                     y: 0
-                }}
-
-                transition={{
-                    duration: 0.6,
-                    ease: [0.22, 1, 0.36, 1]
                 }}
 
                 viewport={{
@@ -126,7 +124,7 @@ const Connect = () => {
             <motion.form
                 className={s.requestForm}
                 onSubmit={handleSubmit(onSubmit)}
-                onFocus={() => trackFormStart("Connect_one")}
+                onFocus={() => trackFormStart(isResidential ? "PropertyConnect" : "Connect_one")}
 
                 initial="hidden"
                 whileInView="visible"
@@ -275,25 +273,43 @@ const Connect = () => {
                                 {t("selectInquiry")}
                             </option>
 
-                            <option value="commercial_buy">
-                                {t("buyCommercial")}
-                            </option>
-
-                            <option value="commercial_rent">
-                                {t("rentCommercial")}
-                            </option>
-
-                            <option value="commercial_sell">
-                                {t("sellCommercial")}
-                            </option>
-
-                            <option value="invest">
-                                {t("investmentOpportunities")}
-                            </option>
-
-                            <option value="other">
-                                {t("other")}
-                            </option>
+                            {isResidential ? (
+                                <>
+                                    <option value="buy">
+                                        {t("buyingProperty")}
+                                    </option>
+                                    <option value="rent">
+                                        {t("leadPopupTypeRent")}
+                                    </option>
+                                    <option value="sell">
+                                        {t("sellingProperty")}
+                                    </option>
+                                    <option value="invest">
+                                        {t("investmentOpportunities")}
+                                    </option>
+                                    <option value="consult">
+                                        {t("realEstateConsultation")}
+                                    </option>
+                                </>
+                            ) : (
+                                <>
+                                    <option value="commercial_buy">
+                                        {t("buyCommercial")}
+                                    </option>
+                                    <option value="commercial_rent">
+                                        {t("rentCommercial")}
+                                    </option>
+                                    <option value="commercial_sell">
+                                        {t("sellCommercial")}
+                                    </option>
+                                    <option value="invest">
+                                        {t("investmentOpportunities")}
+                                    </option>
+                                    <option value="other">
+                                        {t("other")}
+                                    </option>
+                                </>
+                            )}
 
                         </select>
 
@@ -380,32 +396,13 @@ const Connect = () => {
                     type="submit"
                     disabled={submitting}
 
-                    initial={{
-                        opacity: 0,
-                        y: 40
-                    }}
-
-                    whileInView={{
-                        opacity: 1,
-                        y: 0
-                    }}
-
-                    transition={{
-                        duration: 0.8,
-                        delay: 0.9
-                    }}
-
                     whileHover={{
-                        scale: 1.05,
-                        y: -4
+                        scale: 1.03,
+                        y: -2
                     }}
 
                     whileTap={{
-                        scale: 0.95
-                    }}
-
-                    viewport={{
-                        once: true
+                        scale: 0.97
                     }}
                 >
                     {submitting ? t("sending") : t("sendMessage")}

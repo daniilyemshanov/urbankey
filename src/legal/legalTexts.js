@@ -36,7 +36,7 @@ export const LEGAL_TEXTS = {
                     "Мы обрабатываем персональные данные с вашего согласия, которое вы даёте, отмечая соответствующую галочку или отправляя форму. Вы можете отозвать согласие в любой момент (см. раздел 8).",
                 ] },
                 { h: "5. Кому могут передаваться данные", p: [
-                    "Для работы Сайта мы используем внешние сервисы: хостинг и доставку сайта (Vercel, Cloudflare), базу данных и авторизацию (Supabase), защиту от ботов (Cloudflare Turnstile), аналитику (Google Analytics), уведомления о заявках (Telegram). Эти сервисы обрабатывают данные по нашему поручению для перечисленных целей. Данные могут обрабатываться за пределами Узбекистана при соблюдении требований законодательства.",
+                    "Для работы Сайта мы используем внешние сервисы: хостинг и доставку сайта (Vercel, Cloudflare), базу данных и авторизацию (Supabase), защиту от ботов (Cloudflare Turnstile), аналитику (Google Analytics, Яндекс.Метрика), уведомления о заявках (Telegram). Эти сервисы обрабатывают данные по нашему поручению для перечисленных целей. Данные могут обрабатываться за пределами Узбекистана при соблюдении требований законодательства.",
                     "Мы не продаём персональные данные. Передача государственным органам возможна только в случаях, предусмотренных законом.",
                 ] },
                 { h: "6. Файлы cookie и локальное хранилище", p: [
@@ -76,7 +76,7 @@ export const LEGAL_TEXTS = {
                     "We process personal data with your consent, which you give by ticking the checkbox or submitting a form. You may withdraw consent at any time (see section 8).",
                 ] },
                 { h: "5. Who may receive data", p: [
-                    "To operate the Website we use third-party services: hosting and delivery (Vercel, Cloudflare), database and authentication (Supabase), bot protection (Cloudflare Turnstile), analytics (Google Analytics) and request notifications (Telegram). They process data on our behalf for the purposes above. Data may be processed outside Uzbekistan in compliance with applicable law.",
+                    "To operate the Website we use third-party services: hosting and delivery (Vercel, Cloudflare), database and authentication (Supabase), bot protection (Cloudflare Turnstile), analytics (Google Analytics, Yandex Metrica) and request notifications (Telegram). They process data on our behalf for the purposes above. Data may be processed outside Uzbekistan in compliance with applicable law.",
                     "We do not sell personal data. Data may be disclosed to public authorities only where required by law.",
                 ] },
                 { h: "6. Cookies and local storage", p: [
@@ -116,7 +116,7 @@ export const LEGAL_TEXTS = {
                     "Shaxsiy ma'lumotlarni sizning roziligingiz bilan qayta ishlaymiz. Rozilikni tegishli belgini qo'yish yoki shaklni yuborish orqali bildirasiz. Rozilikni istalgan vaqtda qaytarib olishingiz mumkin (8-bo'limga qarang).",
                 ] },
                 { h: "5. Ma'lumotlar kimga berilishi mumkin", p: [
-                    "Sayt ishlashi uchun tashqi xizmatlardan foydalanamiz: hosting va yetkazib berish (Vercel, Cloudflare), ma'lumotlar bazasi va avtorizatsiya (Supabase), botlardan himoya (Cloudflare Turnstile), tahlil (Google Analytics), arizalar haqida xabarnomalar (Telegram). Bu xizmatlar ma'lumotlarni biz nomimizdan yuqoridagi maqsadlar uchun qayta ishlaydi. Ma'lumotlar qonunchilik talablariga rioya qilingan holda O'zbekiston hududidan tashqarida ham qayta ishlanishi mumkin.",
+                    "Sayt ishlashi uchun tashqi xizmatlardan foydalanamiz: hosting va yetkazib berish (Vercel, Cloudflare), ma'lumotlar bazasi va avtorizatsiya (Supabase), botlardan himoya (Cloudflare Turnstile), tahlil (Google Analytics, Yandex Metrika), arizalar haqida xabarnomalar (Telegram). Bu xizmatlar ma'lumotlarni biz nomimizdan yuqoridagi maqsadlar uchun qayta ishlaydi. Ma'lumotlar qonunchilik talablariga rioya qilingan holda O'zbekiston hududidan tashqarida ham qayta ishlanishi mumkin.",
                     "Shaxsiy ma'lumotlarni sotmaymiz. Davlat organlariga faqat qonunda nazarda tutilgan hollarda beriladi.",
                 ] },
                 { h: "6. Cookie fayllari va mahalliy xotira", p: [
