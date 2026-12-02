@@ -6,7 +6,7 @@ import { useTranslation } from "react-i18next";
 
 const Questions = () => {
     const { t } = useTranslation();
-    const [openIds, setOpenIds] = useState({ 1: true });
+    const [openId, setOpenId] = useState(null);
 
     const properties = [1, 2, 3, 4, 5, 6, 7].map((id) => ({
         id,
@@ -15,7 +15,7 @@ const Questions = () => {
     }));
 
     const toggleItem = (id) => {
-        setOpenIds((prev) => ({ ...prev, [id]: !prev[id] }));
+        setOpenId((prev) => (prev === id ? null : id));
     };
 
     return (
@@ -36,7 +36,7 @@ const Questions = () => {
 
             <div className={s.accordionGrid}>
                 {properties.map((item) => {
-                    const isOpen = Boolean(openIds[item.id]);
+                    const isOpen = openId === item.id;
                     return (
                         <div
                             key={item.id}

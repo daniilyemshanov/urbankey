@@ -1,4 +1,4 @@
-import { Link, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import s from './Featured.module.css'
 import { motion } from "framer-motion"
 import { useTranslation } from 'react-i18next'
@@ -21,7 +21,7 @@ import { rankSimilar } from "../utils/similarListings";
 import { itemRoomsLabel } from "../utils/rooms";
 import { hasValue } from "../utils/hasValue"
 import { isListingViewed, markListingViewed } from "../utils/viewedListings";
-import { cleanListingDescription } from "../utils/listingText";
+import { cleanListingDescription, handleMobileCardClick } from "../utils/listingText";
 
 const readMoreLabels = {
     ru: { more: "Подробнее", less: "Скрыть" },
@@ -103,6 +103,7 @@ const Feautured = ({ data, commercial, items }) => {
     const list = items || (commercial ? commercials : properties);
 
     const { id: routeId } = useParams();
+    const navigate = useNavigate();
     const routeIdNum = routeId !== undefined ? Number(routeId) : undefined;
 
     const currentId = !Number.isNaN(routeIdNum) && routeIdNum !== undefined
@@ -263,6 +264,12 @@ const Feautured = ({ data, commercial, items }) => {
                         <motion.div
 
                             className={s.card}
+                            onClick={(e) => handleMobileCardClick(
+                                e,
+                                navigate,
+                                localizedPath(commercial ? `/commercial/${item.id}` : `/property/${item.id}`, i18n.language),
+                                () => markListingViewed(item.id, commercial ? "commercial" : "residential")
+                            )}
 
 
                             initial={{

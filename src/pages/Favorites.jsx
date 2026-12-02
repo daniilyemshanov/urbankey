@@ -1,10 +1,11 @@
 import { useContext, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { MyContext } from "../Context";
 import { localizedPath } from "../utils/lang";
 import { useCurrency } from "../context/CurrencyContext";
 import { formatPriceIn } from "../utils/currency";
+import { handleMobileCardClick } from "../utils/listingText";
 import FavoriteButton from "../components/FavoriteButton";
 import Footer from "../components/Footer";
 import s from "./Favorites.module.css";
@@ -19,6 +20,7 @@ const Favorites = () => {
     } = useContext(MyContext);
 
     const { t, i18n } = useTranslation();
+    const navigate = useNavigate();
     const { currency, rate } = useCurrency();
 
     useEffect(() => {
@@ -70,7 +72,7 @@ const Favorites = () => {
 
                 <div className={s.grid}>
                     {favorites.map((fav) => (
-                        <div className={s.card} key={fav.id}>
+                        <div className={s.card} key={fav.id} onClick={(e) => handleMobileCardClick(e, navigate, fav.link)}>
 
                             <FavoriteButton
                                 item={{

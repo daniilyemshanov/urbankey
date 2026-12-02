@@ -60,6 +60,8 @@
 .cards {
     padding: 0 60px;
     overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
 }
 
 :global(.swiper-wrapper) {
@@ -116,6 +118,14 @@
     background: var(--card);
     box-shadow: 0 6px 24px rgba(0, 0, 0, .22);
     transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+@media (max-width: 768px) {
+    .card {
+        cursor: pointer;
+    }
 }
 
 .card:hover {

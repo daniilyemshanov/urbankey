@@ -57,6 +57,8 @@
 .slider {
     padding: 10px 0 40px;
     overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
 }
 
 :global(.swiper-wrapper) {
@@ -80,6 +82,8 @@
     box-shadow: 0 6px 24px rgba(0, 0, 0, .22);
     transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
     overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
 }
 
 .card:hover {

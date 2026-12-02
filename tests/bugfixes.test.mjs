@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { cleanListingDescription, formatNumericRooms, buildTelegramPropertyHref } from "../src/utils/listingText.js";
+import { cleanListingDescription, formatNumericRooms, buildTelegramPropertyHref, handleMobileCardClick } from "../src/utils/listingText.js";
 import { buildOrganizationJsonLd, buildFaqJsonLd } from "../src/utils/structuredData.js";
 import { YM_ID, trackGenerateLead } from "../src/analytics.js";
 import { LEGAL_TEXTS } from "../src/legal/legalTexts.js";
@@ -142,5 +142,47 @@ test("sitemap выводит lastmod по seo_lastmod для квартир и �
         else process.env.VITE_SUPABASE_URL = prevUrl;
         if (prevKey === undefined) delete process.env.VITE_SUPABASE_KEY;
         else process.env.VITE_SUPABASE_KEY = prevKey;
+    }
+});
+
+test("handleMobileCardClick открывает карточку только на мобильном и игнорирует внутренние кнопки", () => {
+    const prevWin = globalThis.window;
+    let navigated = [];
+    let marked = 0;
+
+    try {
+        // Desktop (>768px): tap on card body does nothing
+        globalThis.window = { matchMedia: () => ({ matches: false }) };
+        handleMobileCardClick(
+            { target: { closest: () => null } },
+            (to) => navigated.push(to),
+            "/ru/property/1",
+            () => { marked += 1; }
+        );
+        assert.deepEqual(navigated, []);
+        assert.equal(marked, 0);
+
+        // Mobile (<=768px): tap on inner button/link does not hijack click
+        globalThis.window = { matchMedia: () => ({ matches: true }) };
+        handleMobileCardClick(
+            { target: { closest: () => ({}) } },
+            (to) => navigated.push(to),
+            "/ru/property/1",
+            () => { marked += 1; }
+        );
+        assert.deepEqual(navigated, []);
+        assert.equal(marked, 0);
+
+        // Mobile (<=768px): tap on card body navigates and marks viewed
+        handleMobileCardClick(
+            { target: { closest: () => null } },
+            (to) => navigated.push(to),
+            "/ru/property/1",
+            () => { marked += 1; }
+        );
+        assert.deepEqual(navigated, ["/ru/property/1"]);
+        assert.equal(marked, 1);
+    } finally {
+        globalThis.window = prevWin;
     }
 });

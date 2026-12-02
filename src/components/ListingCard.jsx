@@ -1,12 +1,12 @@
 import { useState, useRef, useLayoutEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { MapPin } from "lucide-react";
 
 import s from "./ListingCard.module.css";
 import FavoriteButton from "./FavoriteButton";
 import { useIsListingNew, markListingViewed } from "../utils/viewedListings";
-import { cleanListingDescription } from "../utils/listingText";
+import { cleanListingDescription, handleMobileCardClick } from "../utils/listingText";
 
 const readMoreLabels = {
     ru: { more: "Подробнее", less: "Скрыть" },
@@ -35,6 +35,7 @@ const ListingCard = ({
 }) => {
 
     const { i18n, t } = useTranslation();
+    const navigate = useNavigate();
 
     const [expanded, setExpanded] = useState(false);
     const [overflowing, setOverflowing] = useState(false);
@@ -68,7 +69,11 @@ const ListingCard = ({
 
     return (
 
-        <Wrapper className={s.card} {...wrapperProps}>
+        <Wrapper
+            className={s.card}
+            {...wrapperProps}
+            onClick={(e) => handleMobileCardClick(e, navigate, detailsLink, handleMarkViewed)}
+        >
 
             <div className={s.imageBox}>
 

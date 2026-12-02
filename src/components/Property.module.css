@@ -170,6 +170,9 @@
     box-shadow: 0 12px 32px rgba(0, 0, 0, .35);
     touch-action: pan-y;
     -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
 }
 
 .slide {
@@ -179,6 +182,8 @@
     overflow: hidden;
     border-radius: 18px;
     transition: .3s;
+    user-select: none;
+    -webkit-user-select: none;
 }
 
 .slide::after {

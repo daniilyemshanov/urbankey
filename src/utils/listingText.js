@@ -38,3 +38,16 @@ export function buildTelegramPropertyHref({ prefix, title = "", pageUrl = "" }) 
     const fullText = pageUrl ? `${parts}\n${pageUrl}` : parts;
     return `https://t.me/VladislavBroker?text=${encodeURIComponent(fullText)}`;
 }
+
+export function isMobileCardViewport() {
+    return typeof window !== "undefined" && typeof window.matchMedia === "function"
+        ? window.matchMedia("(max-width: 768px)").matches
+        : false;
+}
+
+export function handleMobileCardClick(event, navigate, to, onBeforeNavigate) {
+    if (!to || !isMobileCardViewport()) return;
+    if (event?.target?.closest?.("a, button, input, select, textarea, [role='button']")) return;
+    if (typeof onBeforeNavigate === "function") onBeforeNavigate();
+    navigate(to);
+}

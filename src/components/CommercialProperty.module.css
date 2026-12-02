@@ -24,6 +24,9 @@
     overflow: hidden;
     min-width: 0;
     box-shadow: 0 12px 32px rgba(0, 0, 0, .35);
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
 }
 
 .videoPlayer {
@@ -39,6 +42,8 @@
 .slide {
     width: 100%;
     height: 100%;
+    user-select: none;
+    -webkit-user-select: none;
 }
 
 .slide img {
@@ -47,6 +52,9 @@
     object-fit: cover;
     border-radius: 18px;
     cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-user-drag: none;
 }
 
 .texts {

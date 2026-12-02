@@ -16,7 +16,7 @@ import { districtPagePath } from "../utils/districtPages";
 import { parsePropertyQuery, searchFiltersFromUrl, searchFiltersToParams } from "../utils/propertySearch";
 import { searchPublicListings, PROPERTY_SEARCH_PAGE_SIZE } from "../api/propertySearch";
 import FavoriteButton from "./FavoriteButton";
-import { cleanListingDescription } from "../utils/listingText";
+import { cleanListingDescription, handleMobileCardClick } from "../utils/listingText";
 import { hasValue } from "../utils/hasValue";
 import { SkeletonGrid } from "./SkeletonCard";
 import { isListingViewed, markListingViewed } from "../utils/viewedListings";
@@ -414,7 +414,7 @@ const Catalog = ({ presetCategory = null, presetKind = null, presetDistrict = nu
                 <div className={s.resultHeader}><p className={s.resultsCount}>{loading ? t("catalog.searching") : t("catalog.resultsCount", { count: total })}</p>{total > 0 && <span className={s.pageMeta}>{t("catalog.showingCount", { count: rows.length, total })}</span>}</div>
 
                 {loading && page === 1 ? <SkeletonGrid count={6} gridClassName={s.grid} /> : error ? <div className={s.noResults}><h3>{t("catalog.searchUnavailable")}</h3><p>{t("catalog.searchUnavailableHint")}</p></div> : rows.length === 0 ? <div className={s.noResults}><h3>{t("catalog.noResults")}</h3><p>{t("catalog.refineSearch")}</p><button type="button" className={s.resetBtn} onClick={clearFilters}><RotateCcw size={16} />{t("catalog.resetFilters")}</button><div className={s.quickSearches}>{quick.map((query) => <button type="button" key={query} onClick={() => { updateFilters({ q: query }); }}>{query}</button>)}</div></div> : <>
-                    <div className={s.grid}>{rows.map((item) => <motion.article key={`${item.category}-${item.id}`} className={s.card} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ amount: 0.15, once: true }} transition={{ duration: 0.25 }}>
+                    <div className={s.grid}>{rows.map((item) => <motion.article key={`${item.category}-${item.id}`} className={s.card} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ amount: 0.15, once: true }} transition={{ duration: 0.25 }} onClick={(e) => handleMobileCardClick(e, navigate, item.link, () => markListingViewed(item.id, item.category))}>
                         <div className={s.imageBox}>
                             {item.isBoosted && <span className={s.boostBadge}>{t("boostBadge")}</span>}
                             {item.image && <img src={item.image} alt={item.title} className={s.image} loading="lazy" decoding="async" />}
